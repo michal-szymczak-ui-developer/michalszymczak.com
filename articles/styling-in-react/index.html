@@ -6,9 +6,24 @@
     <title>Styling in React — Michal Szymczak</title>
     <meta name="description" content="A high-level journey through styling in React: CSS in JS, build-time CSS, CSS Modules, Tailwind and component libraries." />
     <link rel="stylesheet" href="/style.css" />
+    <script src="/theme.js"></script>
     <script src="/accent.js"></script>
-    <script src="/vendor/three/three.min.js" defer></script>
-    <script src="/network.js" defer></script>
+    <script>
+      // the background animation (three.js + network.js) is only loaded on screens of 1024 px and wider
+      (function () {
+        var m = matchMedia("(min-width: 1024px)"), done = false;
+        function go() {
+          if (done || !m.matches) return;
+          done = true;
+          var a = document.createElement("script");
+          a.src = "/vendor/three/three.min.js";
+          a.onload = function () { var b = document.createElement("script"); b.src = "/network.js"; document.head.appendChild(b); };
+          document.head.appendChild(a);
+        }
+        go();
+        m.addEventListener("change", go);
+      })();
+    </script>
   </head>
   <body>
     <main class="article-page">

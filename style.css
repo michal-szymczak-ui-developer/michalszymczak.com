@@ -65,6 +65,7 @@
   --g-color-primary-l: 50%;
   --g-color-primary-a: 100%;   /* opacity of the primary colour everywhere it is used */
   --g-color-primary: hsl(var(--g-color-primary-h) var(--g-color-primary-s) var(--g-color-primary-l) / var(--g-color-primary-a));
+  --danger: hsl(358 78% 56%);   /* problems and warnings; does not depend on Primary */
   --accent: var(--g-color-primary);   /* headings, intro phrase underline */
   --accent-light: hsl(var(--g-color-primary-h) 90% 88% / var(--g-color-primary-a));
 
@@ -91,6 +92,54 @@
   --fs-intro: 3rem;   --lh-intro: 1.4;     /* Introduction 37 / 1.4 */
   --font: "OpenMono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
+
+/* ---------- Light theme: <html data-theme="light"> ----------
+   The whole UI is built from the grey scale, so the scale is simply reversed (100 = darkest text ... 1000 = page background).
+   Accent colours get darker shades, so headings and links keep their contrast on a light page. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --gray-100: hsl(var(--g-gray-h) var(--g-gray-s) 9% / var(--g-color-primary-a));
+  --gray-200: hsl(var(--g-gray-h) var(--g-gray-s) 17% / var(--g-color-primary-a));
+  --gray-300: hsl(var(--g-gray-h) var(--g-gray-s) 26% / var(--g-color-primary-a));
+  --gray-400: hsl(var(--g-gray-h) var(--g-gray-s) 36% / var(--g-color-primary-a));
+  --gray-500: hsl(var(--g-gray-h) var(--g-gray-s) 45% / var(--g-color-primary-a));
+  --gray-600: hsl(var(--g-gray-h) var(--g-gray-s) 58% / var(--g-color-primary-a));
+  --gray-700: hsl(var(--g-gray-h) var(--g-gray-s) 70% / var(--g-color-primary-a));
+  --gray-800: hsl(var(--g-gray-h) var(--g-gray-s) 82% / var(--g-color-primary-a));
+  --gray-900: hsl(var(--g-gray-h) var(--g-gray-s) 89% / var(--g-color-primary-a));
+  --gray-1000: hsl(var(--g-gray-h) var(--g-gray-s) 97% / var(--g-color-primary-a));
+  --surface: hsl(var(--g-gray-h) var(--g-gray-s) 94% / var(--g-color-primary-a));
+  --surface-hover: hsl(var(--g-gray-h) var(--g-gray-s) 91% / var(--g-color-primary-a));
+  --overlay: hsl(var(--g-gray-h) var(--g-gray-s) 96% / 0.78);
+  --shadow: hsl(var(--g-gray-h) var(--g-gray-s) 30% / 0.22);
+
+  --accent: hsl(var(--g-color-primary-h) var(--g-color-primary-s) calc(var(--g-color-primary-l) - 14%) / var(--g-color-primary-a));
+  --accent-light: hsl(var(--g-color-primary-h) 70% 30% / var(--g-color-primary-a));
+  --secondary: hsl(var(--g-color-secondary-h) var(--g-color-primary-s) calc(var(--g-color-primary-l) - 12%) / var(--g-color-primary-a));
+  --tertiary: hsl(var(--g-color-tertiary-h) var(--g-color-primary-s) calc(var(--g-color-primary-l) - 12%) / var(--g-color-primary-a));
+  --secondary-light: hsl(var(--g-color-secondary-h) 65% 32% / var(--g-color-primary-a));
+  --tertiary-light: hsl(var(--g-color-tertiary-h) 65% 32% / var(--g-color-primary-a));
+}
+html[data-theme="light"] .roles .logo img { filter: brightness(0) invert(0.15); }   /* the white logos are drawn dark */
+html[data-theme="light"] .roles .logo a:hover img, html[data-theme="light"] .roles .logo a:focus-visible img { filter: brightness(1) invert(0); }
+html[data-theme="light"] .topnav { background: hsl(var(--g-gray-h) var(--g-gray-s) 98% / 0.55); }
+html[data-theme="light"] .modal--image .modal-close { background: hsl(var(--g-gray-h) var(--g-gray-s) 97% / 0.85); }
+html[data-theme="light"] .dsn-label span { text-shadow: 0 0 6px var(--gray-1000), 0 0 2px var(--gray-1000); }
+
+/* Dark / light switch: a badge like the Primary one */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.125rem 0.75rem 0.125rem 0.5rem;
+  border: 1px solid var(--gray-700); border-radius: 999px;
+  background: transparent; color: var(--gray-300);
+  font: inherit; font-size: var(--fs-label); line-height: var(--lh-label);
+  cursor: pointer; transition: border-color 0.2s, color 0.2s;
+}
+.theme-toggle:hover { border-color: var(--gray-400); color: var(--text); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-icon { display: block; flex: none; }
+.theme-rays { transition: opacity 0.2s; opacity: 0; }          /* dark: a plain dot (moon-like) */
+.theme-toggle[aria-pressed="true"] .theme-rays { opacity: 1; }   /* light: a sun with rays */
 
 * { box-sizing: border-box; }
 
@@ -229,7 +278,7 @@ li { margin-bottom: 0.25rem; }
 
 
 /* Profile photo above the name */
-.avatar-btn { display: block; margin: 0; padding: 0; border: 0;  background: none; cursor: pointer; }
+.avatar-btn { display: block; margin: 0; padding: 0; border: 0;  background: none; cursor: pointer; text-align: left; }
 
 /* Highlighted phrase in the intro: plain text colour with a bold underline */
 .elements {
@@ -283,12 +332,11 @@ li { margin-bottom: 0.25rem; }
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   border-radius: 0.75rem;
   overflow: hidden;
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);   /* slightly see-through, the background shows faintly */
   transition: background-color 0.2s;
 }
 .card-media { grid-column: 1; grid-row: 1; position: relative; align-self: start; }   /* the whole image, at its own proportions */
 .card-img { display: block; width: 100%; height: auto; }
-.card-img--empty { aspect-ratio: 16 / 9; background: var(--gray-900); }
 .card-body { grid-column: 2; grid-row: 1; padding: 1.5rem; }
 .card h3 {
   margin: 0;
@@ -299,10 +347,9 @@ li { margin-bottom: 0.25rem; }
 }
 .card h3 + p { margin: 0.5rem 0 0; color: var(--gray-400); }
 .card h3 a { color: inherit; text-decoration: none; }
-.card h3 a::after { content: ""; position: absolute; inset: 0; }   /* the whole card is clickable */
 .card h3 a:focus-visible { outline: none; }
 .card:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
-.card:has(a):hover { background: var(--surface-hover); }
+
 
 @media (max-width: 1023px) {
   .projects { grid-template-columns: minmax(0, 1fr); }
@@ -316,7 +363,7 @@ li { margin-bottom: 0.25rem; }
 .card-open { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; letter-spacing: inherit; }
 .card-open::after { content: ""; position: absolute; inset: 0; }   /* whole card is clickable */
 .card-open:focus-visible { outline: none; }
-.card:has(.card-open):hover { background: var(--surface-hover); }
+.card:has(.card-open):hover { background: color-mix(in srgb, var(--surface-hover) 70%, transparent); }
 .card:has(.card-open:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* Modal */
@@ -561,15 +608,7 @@ html:has(dialog[open]) { overflow: hidden; }
 /* Photos and card images take the primary colour: an overlay of the accent with mix-blend-mode: color
    keeps the picture's lightness and replaces its hue and saturation. It fades out on hover. */
  .about-photo-wrap { position: relative; }
-.about-photo-wrap::after, .card-media::after {
-  content: "";
-  position: absolute;
-  background: var(--g-color-primary);
-  mix-blend-mode: color;
-  opacity: 0.35;
-  pointer-events: none;
-  transition: opacity 0.3s;
-}
+
 .about-photo-wrap { display: block; width: 8rem; height: 8rem; margin: 0 0 1.5rem; }
 .about-photo-wrap::after { inset: 0; border-radius: 50%; }
 .about-photo-wrap .about-photo { margin: 0; }
@@ -606,3 +645,22 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* Network background (network.js): a fixed canvas behind the page */
 .dsn-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; pointer-events: none; }
+
+/* Texts pinned to points of the cluster (network.js) */
+.dsn-labels { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.dsn-label { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.dsn-label span {
+  position: absolute; left: 0; top: 0; white-space: nowrap;
+  font-size: 0.8125rem; line-height: 1; letter-spacing: 0.02em; color: var(--gray-300);
+  text-shadow: 0 0 6px var(--gray-1000), 0 0 2px var(--gray-1000);
+}
+.dsn-tick { position: absolute; left: 0; top: 0; height: 1px; transform-origin: 0 50%; background: linear-gradient(to right, var(--accent-light), transparent); opacity: 0.55; }
+.dsn-pin { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--accent-light); opacity: 0.8; }
+
+/* Dragging the background turns the network scene (network.js) */
+html.dsn-dragging, html.dsn-dragging * { cursor: grabbing !important; user-select: none !important; }
+.dsn-label--spark span { font-size: 0.6875rem; letter-spacing: 0.04em; font-style: italic; color: var(--gray-400); }
+.dsn-label--spark .dsn-tick { display: none; }
+
+/* Veil over the network (darkens it while the page scrolls) and the soft flash of going through the cluster (network.js) */
+.dsn-veil { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--gray-1000); opacity: 0; }
