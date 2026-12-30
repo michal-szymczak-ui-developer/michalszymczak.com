@@ -26,20 +26,20 @@
 
   // ---- config ----------------------------------------------------------------------------------------------
   const WEB_RADIUS = 11;            // radius of the sheet of nodes (world units)
-  const WEB_NODES = 118;            // scattered nodes around the cluster
+  const WEB_NODES = 72;            // scattered nodes around the cluster
   const WEB_MIN_DIST = 1.35;        // minimum distance between scattered nodes
   const GLASS_SPHERES = 30;         // of the scattered nodes: glass spheres (the rest are small bright dots)
   const BOKEH_ORBS = 6;             // big soft out-of-focus orbs near the edges
-  const CLUSTER_WEB_NODES = 34;     // extra small nodes in a halo around the cluster, so many lines run into it
+  const CLUSTER_WEB_NODES = 20;     // extra small nodes in a halo around the cluster, so many lines run into it
   const CLUSTER_WEB_REACH = 5.5;    // nodes this close to the cluster get extra neighbours and several spokes
   const SPOKE_SHARE = 0.8;          // share of the lines from the cluster into the web that are kept (1 = all)
-  const SPHERE_SHARE = 0.7;         // share of the big spheres and orbs that are kept (1 = all the junctions that qualify)
+  const SPHERE_SHARE = 0;           // share of the big spheres and orbs that are kept (1 = all the junctions that qualify)
   const NEIGHBOURS = 3;             // every scattered node is joined to this many nearest neighbours
   const BLUR_FROM = 0.22;           // glass spheres bigger than this radius start to go out of focus
   const BLUR_RANGE = 0.4;           // ...and are fully blurred (times BLUR_MAX) this much bigger
   const BLUR_MAX = 0.8;             // 0 = crisp glass, 1 = a soft flat disc
   const BLUR_SHRINK = 0.28;         // out-of-focus spheres are drawn this much smaller (at full blur)
-  const CLUSTER_RADIUS = 1.3;       // geodesic cluster (its size before it is flattened)
+  const CLUSTER_RADIUS = 0.78;      // geodesic cluster (its size before it is flattened)
   const SHELL_ALPHA = 0.16;         // opacity of the cluster's shell: a translucent surface stretched between its connecting lines
   const CLUSTER_FLAT = 0.55;        // vertical squash: 1 = a ball, smaller = a flatter disc that blends into the web
   const CLUSTER_CENTER = [2.4, 0.2, -1.6];   // the cluster sits off-centre, inside the web (world x, y, z)
@@ -67,7 +67,9 @@
   const SCROLL_PITCH = 0.28;        // amplitude of the tilt forwards and back while scrolling (x)
   const SCROLL_ROLL = 0.14;         // amplitude of the roll while scrolling (z)
   const ORBIT_ANGLE = 0.12;         // radians, amplitude of the sway
-  const ZOOM_START = 1.8;           // on arrival the view is zoomed in this much, with the cluster in the top-right corner
+  const ZOOM_START = 1.8;           // on arrival the view is zoomed in this much, with the whole cluster in the upper right
+  const START_X = 0.58;             // where the cluster sits on arrival (-1..1 across the screen, 1 = right edge)
+  const START_Y = 0.36;             // ...(1 = top edge)
   const SCROLL_RANGE = 1.1;         // ...and it opens up to the whole web over this many screen heights of scrolling
   const NETWORK_SHIFT = 0.3;        // the web is moved to the right by this fraction of the half width
   const STATIC_TIME = 9;            // seconds simulated before the single frame shown to reduced-motion users
@@ -451,7 +453,7 @@ void main() { gl_FragColor = vOut; }`;
 
       // big spheres and orbs only sit at junctions, where several lines meet, and never near the cluster:
       // every scattered node starts as a small dot, then the best-connected ones far from the cluster become spheres
-      const dotProps = () => ({ type: 'dot', radius: 0.045 + 0.045 * rng(), baseGlow: 0.5, haloMul: 12, haloGlow: 0.45, wob: 1, blur: 0 });
+      const dotProps = () => ({ type: 'dot', radius: 0.032 + 0.03 * rng(), baseGlow: 0.3, haloMul: 8, haloGlow: 0.2, wob: 1, blur: 0 });
       scattered.forEach((n) => Object.assign(n, dotProps()));
       const clearOf = CLUSTER_RADIUS * 1.25 + CLUSTER_WEB_REACH + 1.0;   // keep this far from the cluster
       const picks = [];
@@ -1024,8 +1026,8 @@ void main() { gl_FragColor = vOut; }`;
       this.shellGeo.attributes.aAlpha.needsUpdate = true;
     }
 
-    // camera: on arrival the view is zoomed in and the cluster sits in the top-right corner, so only about a quarter of it
-    // shows; scrolling eases the zoom out and slides the cluster to its place in the whole web
+    // camera: on arrival the view is zoomed in with the whole cluster in the upper right;
+    // scrolling eases the zoom out and slides the cluster to its place in the whole web
     _updateCamera(snap) {
       const base = this.base;
       if (!base) return;
@@ -1041,9 +1043,9 @@ void main() { gl_FragColor = vOut; }`;
       const hw = base.halfW / zoom, hh = base.halfH / zoom;
       let cx = -base.shift, cy = 0;
       if (cv) {
-        // where the cluster sits on the screen (-1..1): at the very corner first, then at its place in the whole web
+        // where the cluster sits on the screen (-1..1): in the upper right first, then at its place in the whole web
         const tx1 = (cv.x + base.shift) / base.halfW, ty1 = cv.y / base.halfH;
-        const tx = 1 + (tx1 - 1) * e, ty = 1 + (ty1 - 1) * e;
+        const tx = START_X + (tx1 - START_X) * e, ty = START_Y + (ty1 - START_Y) * e;
         cx = cv.x - tx * hw; cy = cv.y - ty * hh;
       }
       cam.left = cx - hw; cam.right = cx + hw; cam.top = cy + hh; cam.bottom = cy - hh;
