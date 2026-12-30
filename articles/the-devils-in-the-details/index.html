@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-network-ui="off">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The devil’s in the details — Michal Szymczak</title>
+    <meta name="description" content="The benefits of having UI developers in your projects, by Michał Szymczak." />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/accent.js"></script>
+    <script src="/vendor/three/three.min.js" defer></script>
+    <script src="/network.js" defer></script>
+  </head>
+  <body>
+    <main class="article-page">
+      <a class="back" href="/">&larr; Back</a>
+      <article>
+        <h1 class="article-title">The devil&rsquo;s in the details: the benefits of having UI developers in your projects</h1>
+        <div class="modal-content">
+            <nav class="toc" aria-label="Table of contents">
+              <p class="toc-title">Table of contents</p>
+              <ol>
+                <li><a href="#art-web-for-all">Web for All, Web on Everything</a></li>
+                <li><a href="#art-front-of-front">UI Developer &mdash; the Front of the Front</a></li>
+                <li><a href="#art-responsibilities">Responsibilities</a></li>
+                <li><a href="#art-benefits">The Benefits of Having UI Developers in Your Projects</a></li>
+                <li><a href="#art-future">The Future of the UI Developer Role</a></li>
+              </ol>
+            </nav>
+            
+            <p class="article-lead">
+              We&rsquo;re experiencing intense growth in the IT industry. There are many
+              companies and products on the market competing for the same customers.
+              The final outcome depends on multiple factors. Rasmus Andersson, the
+              co-creator of Spotify&rsquo;s success, said: &ldquo;people come for the
+              features, but they stay for the details&rdquo;. Remember this sentence as
+              I introduce the role of the User Interface (UI) Developer, the person who
+              takes care of the details, the whole long list of them.
+            </p>
+            
+            <h3 id="art-web-for-all">Web for All, Web on Everything</h3>
+            <p>
+              When the first websites were created in the 1990s, they were usually
+              displayed on CRT screens with a resolution of 800&nbsp;x&nbsp;600px
+              connected to a PC.
+            </p>
+            <p>
+              Today, over 30 years later, the situation is completely different. There
+              are more devices than ever; you have to consider tablets, phones,
+              high-definition TVs, but also the display screens on fridges or LCD
+              panels in the car cockpits. The conditions and contexts in which people
+              use devices have also changed. The user is no longer just an office
+              worker. They could be a parent with a child in tow trying to pay the bus
+              fare with a smartphone or a tourist analysing the route to the nearest
+              hostel on a rainy night on a phone screen. Or perhaps they could have
+              certain disabilities (visual, cognitive or manual) and use assistive
+              tools such as a screen reader.
+            </p>
+            <p>
+              The W3C (World Wide Web Consortium) has the mission &ldquo;to lead the
+              World Wide Web to its full potential by developing protocols and
+              guidelines that ensure the long-term growth of the Web.&rdquo; Their
+              fundamental design principles include the words &ldquo;Web for All. Web
+              on Everything.&rdquo; This means that the internet should be accessible
+              to everyone, using any type of devices.
+            </p>
+            <p>
+              Adapting digital products to these unfamiliar conditions is much more
+              complex today than it used to be and requires special attention to
+              detail. At Objectivity, UI Developers is the designed role to handle the
+              details related to the User Interface.
+            </p>
+            
+            <h3 id="art-front-of-front">UI Developer &mdash; the Front of the Front</h3>
+            <p>
+              Let&rsquo;s take a moment to explain where exactly this role came from. A
+              front-end developer, or a Software Developer in general, writes code in
+              HTML / CSS, JavaScript / TypeScript and creates the relevant integrations
+              with the backend (.NET, Java, databases, external services).
+            </p>
+            <p>
+              The main goal is to implement the business logic. The technologies and
+              frameworks used by Software Developers are developing quickly and require
+              constant upskilling (in the frontend alone there&rsquo;s Angular, React,
+              Vue, Svelte and many others). When you add the fine-tuning of the User
+              Interface layer to these responsibilities, it turns out that it&rsquo;s
+              too much for a single role to handle. The lack of designated UI
+              Developers often results in the insufficient quality of the UI.
+            </p>
+            
+            <blockquote>
+              <p>&ldquo;There is a noticeable trend of dividing responsibilities in the IT world, simply because one person can&rsquo;t take care of everything.&rdquo;</p>
+              <footer>Weronika Sabiniewicz <span>Community Lead, Team Leader Senior Software Developer</span></footer>
+            </blockquote>
+            
+            <p>
+              You also have to remember that the CSS (Cascading Style Sheet) language is
+              a key element in defining the visual layer of applications. And this
+              technology has passed the point where it could be seen as a supplementary
+              activity to HTML a long time ago.
+            </p>
+            <p>
+              Having more than 570 properties in the specification, CSS is difficult to
+              learn. Moreover, the skills don&rsquo;t necessarily come from knowing the
+              syntax, but the awareness of how things work in specific cases,
+              browsers, etc. In the 2020 MDN Browser Compatibility Report, layout and
+              styling were named amongst the top pain points for developers.
+            </p>
+            <p>
+              And so we arrive at the point where certain tasks need to be moved from
+              the role of Software Developer to that of UI Developer. Ultimately, the
+              two form a synergistic duo. To illustrate it in a nutshell: let&rsquo;s
+              take a button within an application, the UI Developer (the front of the
+              front) takes care of its look and feel, while the Software Developer (the
+              back of the front) is responsible for the functionality, ensuring that
+              clicking the button yields the right results.
+            </p>
+            
+            <blockquote>
+              <p>&ldquo;Delegating the UI issues to someone specialising in interface design frees up the software developers to focus on the business logic without the need to design the look and feel efficiently.&rdquo;</p>
+              <footer>Rafa&#322; &#346;wierkot <span>Team Leader, Senior Software Developer</span></footer>
+            </blockquote>
+            
+            <h3 id="art-responsibilities">Responsibilities</h3>
+            <p>
+              After introducing the role of UI Developer at Objectivity, its
+              competencies have expanded over time. Today, the responsibilities include:
+            </p>
+            <ul class="article-list">
+              <li><strong>Semantic HTML code</strong> &mdash; creating appropriate document structure, compliance with W3C standards, ensuring proper rendering and performance, optimising loading time, providing SEO-friendly markup.</li>
+              <li><strong>CSS / SASS architecture</strong> &mdash; creating the CSS architecture; from Single Page Applications through native applications to complex services, dealing with various technology stacks (SCSS, CSS-in-JS, functional CSS) and methodologies (BEM, OOCSS, CUBE CSS, TailwindCSS etc.).</li>
+              <li><strong>UI libraries and frameworks</strong> (Bootstrap, Material Design, PrimeNG, Kendo, Chakra UI etc.) &mdash; proficient knowledge of libraries and frameworks, the ability to identify their strengths and weaknesses with various technologies.</li>
+              <li><strong>Responsive Web Design (RWD)</strong> &mdash; programming interfaces that display correctly on various devices (mobile, tablet, desktop, laptop, high resolution screens), various Internet browsers and operating systems. Optimisation for specific, individual requirements, implementation of Progressive Web Applications (PWA).</li>
+              <li><strong>Accessibility</strong> &mdash; creating digital products for people with limitations (e.g. visual or manual), in accordance with WCAG requirements. For example, extending the application with ARIA attributes, taking care of proper document structure, colours, contrasts, typography, functionality of interactive elements (dropdowns, tabs, accordions, datepickers), keyboard operation (avoiding keyboard traps), zoom, implementation of visible focus indicators, support for assistive tools (screen readers), implementing accessibility-focused alternatives (e.g. disabling animation for motion-sensitive people).</li>
+              <li><strong>Custom components</strong> &mdash; modifying existing components or building new ones from scratch to satisfy the client&rsquo;s requirements. If the application is developed using existing libraries or in low-code technology (e.g. Mendix, Power Platform), the UI Developer is able to provide a specific HTML / CSS solution that fits into the complex architecture of the system.</li>
+              <li><strong>User Experience</strong> &mdash; by working with a range of frameworks, the UI Developer is able to select the right component, and recommend the right solution in terms of the UX.</li>
+              <li><strong>Interaction Design, SVG</strong> &mdash; smooth animations, attention to small but important details that have an immense impact on the experience of using the application.</li>
+              <li><strong>Connecting Design and Development</strong> &mdash; an experienced UI Developer is the link between design and development. On the one hand, they make sure that the graphic design is implemented in the application with the utmost care. On the other hand, they guarantee that the design comes up with implementable solutions, compatible with the library or framework that&rsquo;s used in the project.</li>
+            </ul>
+            
+            <blockquote>
+              <p>&ldquo;The UI Developer&rsquo;s support is often present already in the design phase. The UI Designer should always be able to rely on the UI Developer to check requirements and technical constraints. UI Developers can often deliver simple components or solutions on their own.&rdquo;</p>
+              <footer>Marta Karbowska <span>Team Leader, Senior UI Designer</span></footer>
+            </blockquote>
+            
+            <h3 id="art-benefits">The Benefits of Having UI Developers in Your Projects</h3>
+            <p>
+              The role of UI Developer was introduced at Objectivity over 10 years ago.
+              Their responsibilities are constantly expanding. Below, you can find a
+              list of the most important benefits of having this role in our
+              organisation.
+            </p>
+            
+            <h4>Increased efficiency and working comfort</h4>
+            <p>
+              Having a UI Developer on board, Software Developers have the freedom to
+              focus on a narrower range of responsibilities. Just by taking over the
+              issues related to Responsive Web Design and Accessibility, UI Developers
+              take a lot of effort away from other devs and let them take care of other
+              things. The two roles complement each other and collaborate well,
+              providing the team with increased working comfort.
+            </p>
+            
+            <h4>Accelerated development</h4>
+            <p>
+              An experienced UI Developer is able to identify a robust and proven
+              component library that will make the entire project team deliver faster
+              (fewer bugs lead to less testing and less problem solving). In complex
+              projects, the correct CSS structure makes it easier for developers to
+              find their way around the project.
+            </p>
+            
+            <blockquote>
+              <p>&ldquo;The advantages of having a UI developer in a team are undoubtedly the distribution of responsibilities and speeding up the development. Like on a production line, something passes from one hand to another, and everyone adds value to it.&rdquo;</p>
+              <footer>Weronika Sabiniewicz <span>Community Lead, Team Leader Senior Software Developer</span></footer>
+            </blockquote>
+            
+            <h4>Better application performance</h4>
+            <p>
+              Optimally written CSS results in shorter page load times and faster
+              rendering of views, which is especially important for mobile devices.
+              More and more things previously done in JavaScript can be solved with the
+              new CSS features.
+            </p>
+            
+            <h4>Attention to detail &mdash; excellent quality</h4>
+            <p>
+              As I mentioned at the beginning, it&rsquo;s the details that determine
+              whether a user chooses our product or sticks with it when an alternative
+              appears on the horizon. When one person&rsquo;s responsibilities are too
+              broad, it&rsquo;s easy to fall short &mdash; especially in the visual
+              layer. If you want to compete with the best, it&rsquo;s better to entrust
+              these details to a dedicated role.
+            </p>
+            
+            <h4>Sharing knowledge</h4>
+            <p>
+              At Objectivity, we noticed that our UI Developers switch between projects
+              more often than the other roles. This context switching requires them to
+              be highly organised, while also providing a broader view of the work and
+              setup of different project teams. A UI Developer can be the person who
+              transfers good practices across the organisation.
+            </p>
+            
+            <h4>User Experience</h4>
+            <p>
+              Usually, this task falls to the UX Specialist, but in the later stages of
+              development, their presence can sometimes be limited. Then the
+              responsibility for the UX falls on the entire team, but the UI Developer
+              can excel in this area. Moving mainly within the User Interface, they
+              have an overview of the solutions and patterns from other projects and
+              frameworks.
+            </p>
+            
+            <h4>Compliance with the standards</h4>
+            <p>
+              If other members of the team are involved in the creation of the
+              HTML / CSS code, it&rsquo;s the UI Developer&rsquo;s task to ensure that
+              it complies with standards and naming conventions, so that it is easy to
+              maintain and develop in the future.
+            </p>
+            
+            <blockquote>
+              <p>&ldquo;Any major project will encounter problems that can&rsquo;t be addressed with templates. This is also true for Mendix projects, despite the fact that they have a higher level of saturation with off-the-shelf solutions. The mindset needed when working with the CSS is so different from that of a programmer that most programmers are unable to solve advanced CSS problems.&rdquo;</p>
+              <footer>Sergiusz Wo&#378;nicki <span>Team Leader, Senior Software Developer</span></footer>
+            </blockquote>
+            
+            <blockquote>
+              <p>&ldquo;In my experience, the UI Developer is better suited to look at the product from the user&rsquo;s point of view. This helps them make the application user-friendly, clear and enjoyable.&rdquo;</p>
+              <footer>Marek Posyniak <span>Delivery Manager</span></footer>
+            </blockquote>
+            
+            <h3 id="art-future">The Future of the UI Developer Role</h3>
+            <p>
+              The UI Developers at Objectivity created a UI Development Community.
+              It&rsquo;s a place to share knowledge, exchange views and project
+              experience. For us, it&rsquo;s even more valuable as our position is still
+              not commonplace in the IT industry, although this is slowly changing.
+            </p>
+            <p>
+              You can already see several upcoming tech issues that will be much easier
+              to solve with the involvement of UI Devs:
+            </p>
+            <ul class="article-list">
+              <li><strong>Dark mode support</strong> &mdash; a feature that allows for energy saving and, depending on the user&rsquo;s environment, can reduce strain on the eyes. This may soon become a &ldquo;mandatory&rdquo; UI element, similarly to RWD.</li>
+              <li><strong>Design Systems</strong> &mdash; optimising the Design-Development process is something that many organisations are currently looking into. Thanks to their unique skill sets, UI Developers are well suited to provide valuable input and find good solutions for design system implementation.</li>
+              <li><strong>CSS development</strong> &mdash; the language is still evolving, many new features are being developed. While this progress will relieve JavaScript of some of the solutions, it&rsquo;ll make learning CSS even more demanding.</li>
+              <li><strong>WCAG changes</strong> &mdash; with the upcoming WCAG 2.3, and version 3.0 on its way, it&rsquo;ll become nearly impossible for the traditional Software Developer to keep up with all the requirements related to Accessibility.</li>
+            </ul>
+            <p>
+              Continuous technological advancement, especially in the IT industry, is
+              bringing new professions into existence. UI Developer is an example of
+              that. You should look into this role if you want your team to better
+              distribute responsibilities and deliver solutions faster. The delivered
+              solutions will also be more refined in the areas of User Interface,
+              Accessibility, RWD and other user-centric requirements that the future
+              may bring.
+            </p>        </div>
+      </article>
+    </main>
+  </body>
+</html>
