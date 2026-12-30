@@ -3,7 +3,7 @@ name: deploy_ftp
 # Sends the files of the site to the FTP server.
 # Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
 # Variables: FTP_SERVER_DIR (the folder on the server, e.g. /public_html/)
-#            FTP_PROTOCOL   (optional: ftps (default), ftp or ftps-legacy)
+#            FTP_PROTOCOL   (optional: ftp (default), ftps or ftps-legacy)
 
 on:
   push:
@@ -40,7 +40,7 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftp' }}
           local-dir: ./
           server-dir: ${{ steps.dir.outputs.path }}
           exclude: |
