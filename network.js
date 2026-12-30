@@ -78,19 +78,18 @@
   const CLUSTER_DETAIL = 2;         // icosahedron subdivision (2 = 162 vertices)
   // texts pinned to points of the cluster (spread over it; each one fades out when its point turns to the back)
   const CLUSTER_LABELS = [
-    "Tokens", "Shared Language", "Conventions", "Consistency", "Documentation", "Testing",
+    "Tokens", "Components", "Patterns", "Consistency", "Documentation", "Testing",
     "A11Y", "Collaboration"];
   const LABEL_REACH = 30;           // px: leader line from the point to its text
-  const SPARKS = 6;                 // slow free-floating particles with no lines (always visible, drifting near the cluster)
+  const SPARKS = 12;                 // slow free-floating particles with no lines (always visible, drifting near the cluster)
   // fixed places of particles on the screen (x: -1 left .. 1 right, y: -1 bottom .. 1 top), by index
-  const SPARK_PLACES = [[-0.48, 0.5], [-0.22, -0.6], [-0.66, 0.86]];   // start places on the screen (-1..1), in the order of SPARK_LABELS: "Forgotten rule" upper left of the middle, "Unused token" lower middle, "Accessibility gap" at the top left; after that they belong to the scene
+  const SPARK_PLACES = [[0.75, -0.6], [-0.22, -0.6], [-0.66, 0.86]];   // start places on the screen (-1..1), in the order of SPARK_LABELS: "Forgotten rule" 7/8 of the width from the left and 4/5 of the height from the top; "Unused token" lower middle; "Accessibility gap" at the top left; after that they belong to the scene
   const ATTRACT_IN = 130;           // a point of the web within this many px of the pointer is drawn towards it (lightly)
   const ATTRACT_OUT = 230;          // ...and lets go when the pointer gets further than this from where the point rests
   const ATTRACT_PULL = 0.4;         // how much of the distance to the pointer the point covers
   const ATTRACT_MAX_PX = 70;        // the most a point travels towards the pointer (px on the screen)
   const ATTRACT_EASE = 5;           // how quickly it follows (1/s)
   const ATTRACT_RETURN = 2.2;       // how quickly it goes back to its place after it lets go (1/s)
-  const DANGER_HUE = 358;           // the cubes are problems: the Danger colour (a red that does not depend on Primary)
   const SPARK_LABELS = ['Forgotten rule', 'Unused token', 'Accessibility gap'];
   const COLOR_SHARE = 0.5;          // share of static nodes / lines drawn in the triad colours (the rest is grey)
   const SECONDARY_HUE_SHIFT = 120;  // triad: secondary = primary hue + 120, tertiary = + 240
@@ -99,9 +98,12 @@
   const PULSE_SPEED = 2.0;          // world units per second (inside the cluster)
   const PULSE_OUTER = 0.6;          // outside the cluster the signals travel at this share of that speed (twice as slow)
   const CLUSTER_LINE = 0.5;         // the bonds inside the cluster are drawn at this share of their brightness (and carry no signals)
-  const OUTER_LINE = 0.5;           // lines outside the cluster are drawn at this share of their brightness
+  const OUTER_LINE = 0.65;          // lines outside the cluster are drawn at this share of their brightness
   const MAX_PULSES = 160;
   const TRAIL = 1;                  // points per pulse: only a faint head, the tail is a line streak (see PULSE_SEGS)
+  const RAY_MAX = 6;                // soft rays from a hovered point to its neighbours
+  const RAY_SEGS = 8;
+  const RAY_ALPHA = 0.24;
   const PULSE_SEGS = 10;            // segments of the streak that follows a pulse
   const PULSE_TAIL = 1.8;           // length of that streak, in world units
   const VIEW_HEIGHT = 17;           // visible height in world units (orthographic camera)
@@ -269,16 +271,12 @@ attribute float aWeight;
 attribute vec2 aPair;
 attribute float aGlow;
 attribute float aFade;   // 0..1: bonds fade in when they form and out when they snap
-uniform float uHover;
 varying vec4 vOut;
 void main() {
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   float fade = (1.0 - smoothstep(uFogNear, uFogFar, -mv.z)) * litBy(mv) * periph(position);
-  float hot = min(step(abs(aPair.x - uHover), 0.5) + step(abs(aPair.y - uHover), 0.5), 1.0);
   float a = (0.045 + 0.34 * aWeight * aWeight) * (0.75 + aGlow * 2.2);
-  a = mix(a, 0.35 + 0.5 * aWeight, hot);
-  vec3 col = mix(aColor, mix(aColor, vec3(1.0), 0.5), hot);
-  vOut = vec4(col, a * fade * aFade);
+  vOut = vec4(aColor, a * fade * aFade);
   gl_Position = projectionMatrix * mv;
 }`;
   const LINE_FS = `
@@ -304,7 +302,7 @@ void main() { gl_FragColor = vOut; }`;
       this.dim = document.documentElement.getAttribute('data-network-ui') === 'off';
       this.pointer = { x: 0, y: 0, active: false, onBackground: false };
       this.mouse = { x: 0, y: 0, sx: 0, sy: 0 };
-      this.hoverNode = -1;
+      this.hoverNode = -1; this.rayNode = -1;
       this.autoYaw = 0; this.dragYaw = 0; this.dragPitch = 0; this.spinVel = 0; this.drag = null;
       this.waveTimer = 0.3;
       this.pulses = [];
@@ -361,7 +359,7 @@ void main() { gl_FragColor = vOut; }`;
     // ---- three setup ----------------------------------------------------------------------------------
     _initThree() {
       const T = window.THREE;
-      this.renderer = new T.WebGLRenderer({ antialias: !this.mobile, alpha: false, powerPreference: 'high-performance' });
+      this.renderer = new T.WebGLRenderer({ antialias: !this.mobile, alpha: true, powerPreference: 'high-performance' });
       this.canvas = this.renderer.domElement;
       this.canvas.className = 'dsn-canvas';
       this.canvas.setAttribute('aria-hidden', 'true');
@@ -386,7 +384,6 @@ void main() { gl_FragColor = vOut; }`;
         uFocus: { value: this.camDist },
         uCenter: { value: new T.Vector3(CLUSTER_CENTER[0], CLUSTER_CENTER[1], CLUSTER_CENTER[2]) },
         uScale: { value: 50 },
-        uHover: { value: -1 },
       };
     }
 
@@ -752,7 +749,7 @@ void main() { gl_FragColor = vOut; }`;
       this.pulsePoints.renderOrder = 5;
       this.group.add(this.pulsePoints);
 
-      const ts = MAX_PULSES * PULSE_SEGS;
+      const ts = MAX_PULSES * PULSE_SEGS + RAY_MAX * RAY_SEGS;   // the streaks of the pulses, then the hover rays
       this.tailPos = new Float32Array(ts * 6);
       this.tailCol = new Float32Array(ts * 6);
       this.tailAlpha = new Float32Array(ts * 2);
@@ -812,7 +809,7 @@ void main() { gl_FragColor = vOut; }`;
       // end up dark on a light page; the clear colour is then the inverse of the page colour
       this.light = document.documentElement.getAttribute('data-theme') === 'light';
       const pr = this.light ? [1 - this.paper[0], 1 - this.paper[1], 1 - this.paper[2]] : this.paper;
-      this.renderer.setClearColor(new window.THREE.Color(pr[0], pr[1], pr[2]), 1);
+      this.renderer.setClearColor(new window.THREE.Color(pr[0], pr[1], pr[2]), this.light ? 1 : 0);   // dark: transparent, so the page gradient and grain show through under the animation; light: opaque (the canvas is inverted, which needs a solid base)
       this.canvas.style.filter = this.light ? 'invert(1) hue-rotate(180deg)' : '';
     }
 
@@ -848,9 +845,10 @@ void main() { gl_FragColor = vOut; }`;
         }
       });
       this.lineGeo.attributes.aColor.needsUpdate = true;
-      // sparks: all in the Danger colour (each a little lighter or darker)
+      // sparks: the ones with a text are in Primary, the loose ones alternate between Secondary and Tertiary (each a little lighter or darker)
       this.sparks.forEach((s, i) => {
-        const c = hslToRgb(DANGER_HUE, 0.78, 0.5 + 0.1 * s.r1);
+        const base = i < SPARK_LABELS.length ? this.primary : (i % 2 ? this.tertiary : this.secondary);
+        const c = mix3(base, [1, 1, 1], 0.2 + 0.2 * s.r1);
         this.sparkCol[i * 3] = c[0]; this.sparkCol[i * 3 + 1] = c[1]; this.sparkCol[i * 3 + 2] = c[2];
         this.sparkSize[i] = s.size;
       });
@@ -978,9 +976,9 @@ void main() { gl_FragColor = vOut; }`;
           n.base.z + Math.sin(t * n.fr[2] + n.ph[2]) * 0.1 * n.wob * move + (n.off ? n.off.z : 0));
         // the cluster does not pulse: no twinkling, and signals do not make its points flash
         const still = n.type === 'cluster' || n.type === 'core';
-        const glow = Math.min(1.8, n.baseGlow + (still ? 0 : n.flash) + n.hover * 0.9);
+        const glow = Math.min(2.6, n.baseGlow + (still ? 0 : n.flash) + n.hover * 1.6);
         // bokeh orbs and the core are drawn only as halos
-        const sc = (n.type === 'bokeh' || n.type === 'core') ? 0 : n.radius * (1 + 0.3 * n.flash + 0.3 * n.hover);
+        const sc = (n.type === 'bokeh' || n.type === 'core') ? 0 : n.radius * (1 + 0.3 * n.flash + 1.0 * n.hover);
         this.tmpScale.set(sc, sc, sc);
         this.tmpMat.compose(n.pos, this.tmpQuat, this.tmpScale);
         this.nodeMesh.setMatrixAt(i, this.tmpMat);
@@ -1009,7 +1007,6 @@ void main() { gl_FragColor = vOut; }`;
       this.lineGeo.attributes.aFade.needsUpdate = true;
       if (this.linePairDirty) { this.lineGeo.attributes.aPair.needsUpdate = true; this.linePairDirty = false; }
       this.lineGeo.attributes.aGlow.needsUpdate = true;
-      this.uniforms.uHover.value = this.hoverNode;
       this._updateFocus();
       this._updateCamera();
       this._updateShell();
@@ -1054,7 +1051,32 @@ void main() { gl_FragColor = vOut; }`;
         }
       });
       for (let i = w; i < MAX_PULSES * TRAIL; i++) { this.pGlow[i] = 0; this.pSize[i] = 0; }
-      for (let i = this.pulses.length * PULSE_SEGS * 2; i < this.tailAlpha.length; i++) this.tailAlpha[i] = 0;
+      for (let i = this.pulses.length * PULSE_SEGS * 2; i < MAX_PULSES * PULSE_SEGS * 2; i++) this.tailAlpha[i] = 0;
+      // hover: soft rays that leave the hovered point towards its neighbours and fade out on the way
+      {
+        const R0 = MAX_PULSES * PULSE_SEGS;
+        if (this.hoverNode >= 0) this.rayNode = this.hoverNode;
+        let src = this.rayNode >= 0 ? this.nodes[this.rayNode] : null;
+        if (src && this.hoverNode < 0 && src.hover < 0.02) { this.rayNode = -1; src = null; }
+        let ri = 0;
+        if (src) {
+          const amt = src.hover, rc = this.pulseColor;
+          for (const x of src.adj) {
+            if (ri >= RAY_MAX) break;
+            const o = this.nodes[x.other].pos, a = src.pos;
+            for (let j = 0; j < RAY_SEGS; j++) {
+              const s0 = j / RAY_SEGS, s1 = (j + 1) / RAY_SEGS, v = (R0 + ri * RAY_SEGS + j) * 6, ai = (R0 + ri * RAY_SEGS + j) * 2;
+              this.tailPos[v] = a.x + (o.x - a.x) * s0; this.tailPos[v + 1] = a.y + (o.y - a.y) * s0; this.tailPos[v + 2] = a.z + (o.z - a.z) * s0;
+              this.tailPos[v + 3] = a.x + (o.x - a.x) * s1; this.tailPos[v + 4] = a.y + (o.y - a.y) * s1; this.tailPos[v + 5] = a.z + (o.z - a.z) * s1;
+              for (let k = 0; k < 2; k++) { this.tailCol[v + k * 3] = rc[0]; this.tailCol[v + k * 3 + 1] = rc[1]; this.tailCol[v + k * 3 + 2] = rc[2]; }
+              this.tailAlpha[ai] = Math.pow(1 - s0, 1.7) * RAY_ALPHA * amt;
+              this.tailAlpha[ai + 1] = Math.pow(1 - s1, 1.7) * RAY_ALPHA * amt;
+            }
+            ri++;
+          }
+        }
+        for (let i = (R0 + ri * RAY_SEGS) * 2; i < this.tailAlpha.length; i++) this.tailAlpha[i] = 0;
+      }
       this.tailGeo.attributes.position.needsUpdate = true;
       this.tailGeo.attributes.aColor.needsUpdate = true;
       this.tailGeo.attributes.aAlpha.needsUpdate = true;
@@ -1152,6 +1174,7 @@ void main() { gl_FragColor = vOut; }`;
       const mx = Math.min(0.9, 1 - 150 / w), my = 0.9;
       const pxPerUnit = this.uniforms.uScale.value / this.renderer.getPixelRatio();   // CSS pixels per world unit
       const q = this._sq || (this._sq = new T.Quaternion()), eu = this._se || (this._se = new T.Euler()), sc = this._ss || (this._ss = new T.Vector3()), m4 = this._sm || (this._sm = new T.Matrix4());
+      const dp = clamp(((this.diveP || 0) - 0.02) / 0.2, 0, 1), free = dp * dp * (3 - 2 * dp);   // 0 at the top of the page, 1 a little way into it
       this.sparks.forEach((s, i) => {
         // each one hangs at its own place on the screen, round the cluster, and only levitates a little (a slow bob)
         let nx0, ny0;
@@ -1159,18 +1182,21 @@ void main() { gl_FragColor = vOut; }`;
           // a fixed one is placed once, as an offset from the cluster in the scene, so it turns with the camera like the rest of the web
           if (!s.off && this.base) {
             // the place is given on the arrival view (cluster at START_X/START_Y, zoom ZOOM_START), whatever the zoom is right now
-            const e = cam.matrixWorld.elements;
+            // the camera's own axes on arrival (the plain isometric view), so it does not depend on how far the camera has got yet
+            const fwd = new T.Vector3(-Math.sin(ISO_AZIMUTH) * Math.cos(ISO_ELEVATION), -Math.sin(ISO_ELEVATION), -Math.cos(ISO_AZIMUTH) * Math.cos(ISO_ELEVATION));
+            const rt = new T.Vector3().crossVectors(fwd, new T.Vector3(0, 1, 0)).normalize(), up = new T.Vector3().crossVectors(rt, fwd).normalize();
             const hw = this.base.halfW / ZOOM_START, hh = this.base.halfH / ZOOM_START;
             const dx = (s.fix[0] - START_X) * hw, dy = (s.fix[1] - START_Y) * hh;
-            s.off = new T.Vector3(e[0] * dx + e[4] * dy, e[1] * dx + e[5] * dy, e[2] * dx + e[6] * dy);
+            s.off = rt.multiplyScalar(dx).add(up.multiplyScalar(dy));
           }
           if (!s.off) { nx0 = s.fix[0]; ny0 = s.fix[1]; } else {
           p.copy(this.clusterCenter).add(s.off);
           this._project(p, p);
           nx0 = p.x; ny0 = p.y; }
         } else { nx0 = cx + Math.cos(s.a0) * s.rho * k * 1.2; ny0 = cy + Math.sin(s.a0) * s.rho; }
-        const nx = clamp(nx0 + Math.sin(t * 0.4 + s.ph * 1.3) * 0.004 * move, -mx, mx);
-        const ny = clamp(ny0 + Math.sin(t * 0.55 + s.ph) * 0.016 * move, -my, my);
+        // on arrival the cubes are kept inside the visible area; once the page scrolls they are free to drift out of view
+        const fx = nx0 + Math.sin(t * 0.4 + s.ph * 1.3) * 0.004 * move, fy = ny0 + Math.sin(t * 0.55 + s.ph) * 0.016 * move;
+        const nx = clamp(fx, -mx, mx) + (fx - clamp(fx, -mx, mx)) * free, ny = clamp(fy, -my, my) + (fy - clamp(fy, -my, my)) * free;
         p.set(cam.left + (nx * 0.5 + 0.5) * (cam.right - cam.left), cam.bottom + (ny * 0.5 + 0.5) * (cam.top - cam.bottom), -this.camDist).applyMatrix4(cam.matrixWorld);
         this.sparkPos[i * 3] = p.x; this.sparkPos[i * 3 + 1] = p.y; this.sparkPos[i * 3 + 2] = p.z;
         // the small cube turns slowly about all three axes
@@ -1672,6 +1698,7 @@ void main() { gl_FragColor = vOut; }`;
       const side = sm(0.02, SIDE_DONE, p);                                                   // 0 at the top -> 1 once the cluster sits at the side
       const zoom = (ZOOM_START + (1 - ZOOM_START) * e) * (1 + (SIDE_ZOOM - 1) * side);
       if (this.veil) this.veil.style.opacity = (DIM_MAX * sm(0.02, 0.7, p)).toFixed(3);       // everything darkens as the page scrolls
+      this.zoomNow = zoom;
       const hw = base.halfW / zoom, hh = base.halfH / zoom;
       let cx = -base.shift, cy = 0;
       if (cv) {

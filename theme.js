@@ -19,7 +19,6 @@
       const light = root.getAttribute('data-theme') === 'light';
       btn.setAttribute('aria-pressed', String(light));
       btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-      btn.querySelector('.theme-label').textContent = light ? 'Light' : 'Dark';
     };
     btn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
