@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en" data-network-ui="off">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Styling in React — Michal Szymczak</title>
+    <meta name="description" content="A high-level journey through styling in React: CSS in JS, build-time CSS, CSS Modules, Tailwind and component libraries." />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/theme.js"></script>
+    <script src="/accent.js"></script>
+    <script>
+      // the background animation (three.js + network.js) is only loaded on screens of 1024 px and wider
+      (function () {
+        var m = matchMedia("(min-width: 1024px)"), done = false;
+        function go() {
+          if (done || !m.matches) return;
+          done = true;
+          var a = document.createElement("script");
+          a.src = "/vendor/three/three.min.js";
+          a.onload = function () { var b = document.createElement("script"); b.src = "/network.js"; document.head.appendChild(b); };
+          document.head.appendChild(a);
+        }
+        go();
+        m.addEventListener("change", go);
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="article-page">
+      <a class="back" href="/">&larr; Back</a>
+      <article>
+        <h1 class="article-title">Styling in React</h1>
+        <div class="modal-content">
+            <nav class="toc" aria-label="Table of contents">
+              <p class="toc-title">Table of contents</p>
+              <ol>
+                <li><a href="#rx-intro">React and CSS</a></li>
+                <li><a href="#rx-scale">CSS is problematic at scale</a></li>
+                <li><a href="#rx-runtime">Runtime CSS in JS</a></li>
+                <li><a href="#rx-build">Build Time CSS</a></li>
+                <li><a href="#rx-unified">CSS in JS &ndash; Unified language</a></li>
+                <li><a href="#rx-alternatives">Alternatives</a></li>
+                <li><a href="#rx-libraries">Component libraries</a></li>
+                <li><a href="#rx-headless">Headless</a></li>
+                <li><a href="#rx-summary">Summary</a></li>
+                <li><a href="#rx-links">Links, more links</a></li>
+              </ol>
+            </nav>
+            
+            <h3 id="rx-intro">React and CSS</h3>
+            <p class="article-lead">
+              The possibilities of the CSS (Cascading Style Sheets) language have been
+              significantly expanded in recent years &ndash; to mention only container
+              queries, the <code>:has</code> pseudo-class, layers, dynamic units, color
+              (<code>color-mix</code>) and math (<code>clamp</code>) functions. These
+              new possibilities mean that new patterns appear in the User Interface
+              layer or old ones change. It&rsquo;s quite a challenge.
+            </p>
+            <p>
+              When I look at the world of React as a CSS Developer, apart from the
+              challenge of writing CSS, there comes the issue of <em>how</em> CSS is
+              written. The number of libraries and methods is astonishing. In this
+              article, I will try to explain at a very high level the topic of styling
+              in the React library and look at which solutions to consider. But first,
+              as always, let&rsquo;s ask &ndash; why?
+            </p>
+            
+            <h3 id="rx-scale">CSS is problematic at scale</h3>
+            <p>
+              In CSS, the letter C stands for cascading, which makes writing styles in
+              large applications quite a challenge. Global styles and classes created
+              in an unordered manner lead to uncontrolled selector specificity. One of
+              the solutions that prevents these problems is the BEM model. Its main
+              disadvantage is that it is only a convention, an option, and whether the
+              next developer entering the project will follow it is fraught with
+              considerable risk. Moreover, the weight of the final CSS file increases
+              as the application grows.
+            </p>
+            <p>
+              In the 2014 presentation <em>React: CSS in JS</em>, Christopher Chedeau
+              (Facebook front-end team) provided a wider list of problems with CSS at
+              scale that prompted the creators of React to create the CSS in JS
+              solution. These issues were:
+            </p>
+            <ul class="article-list">
+              <li>global namespaces,</li>
+              <li>dependencies,</li>
+              <li>dead code elimination,</li>
+              <li>minification,</li>
+              <li>sharing constants.</li>
+            </ul>
+            
+            <h3 id="rx-runtime">Runtime CSS in JS</h3>
+            <p>
+              Since that time many different implementations of this approach have been
+              developed, e.g. Aphrodite, JSS, Styled Components, Glamor, Emotion. The
+              full list was prepared by Michele Bertoli (last update 2018).
+            </p>
+            <p>
+              After a few years, it turned out that in large applications there was a
+              noticeable performance gap. This was due to the fact that CSS was
+              generated when the application was executed in the client&rsquo;s browser.
+              Alex Russell (Microsoft Edge) put it perfectly:
+            </p>
+            <blockquote>
+              <p>&ldquo;At load time we can parallelise parsing of CSS, JS, and HTML. But when you stuff your CSS into JS, it means we need to parse &amp; run JS to get rules into the doc.&rdquo;</p>
+              <footer>Alex Russell <span>Microsoft Edge</span></footer>
+            </blockquote>
+            <p>Additionally, there were several other drawbacks aside from the performance issue:</p>
+            <ul class="article-list">
+              <li>we cannot cache CSS as separate files,</li>
+              <li>we can&rsquo;t use ready-made approaches and utilities, such as SCSS, Less and Stylelint,</li>
+              <li>writing styles in JavaScript objects feels awkward compared to regular CSS syntax.</li>
+            </ul>
+            
+            <h3 id="rx-build">Build Time CSS</h3>
+            <p>
+              As a response to the efficiency problem, further solutions were created:
+              those in which CSS is generated while building the application on the
+              server. I&rsquo;ll just mention a few:
+            </p>
+            <ul class="article-list">
+              <li><strong>Compiled</strong> (Atlassian),</li>
+              <li><strong>Vanilla Extract</strong> (from Mark Dalgleish &ndash; the creator of CSS Modules),</li>
+              <li><strong>Linaria</strong> (Callstack),</li>
+              <li><strong>Stylex</strong> (Meta),</li>
+              <li><strong>Panda CSS</strong>.</li>
+            </ul>
+            <p>
+              The authors provide many additional advantages of their solutions.
+            </p>
+            
+            <h4>Vanilla Extract</h4>
+            <ul class="article-list">
+              <li>scoped classes, but also CSS variables, keyframes and font-face,</li>
+              <li>type-safe CSS,</li>
+              <li>style composition (a special feature that makes it easy to get maximum re-use from your styles),</li>
+              <li>theming based on CSS variables (themed components).</li>
+            </ul>
+            
+            <h4>Linaria</h4>
+            <ul class="article-list">
+              <li>familiar CSS syntax with Sass-like nesting,</li>
+              <li>dynamic prop-based styles with the React bindings, using CSS variables behind the scenes,</li>
+              <li>easy to find where the style was defined, thanks to CSS sourcemaps,</li>
+              <li>lint your CSS in JS with Stylelint,</li>
+              <li>optionally use any CSS preprocessor such as Sass or PostCSS,</li>
+              <li>supports atomic styles with <code>@linaria/atomic</code>.</li>
+            </ul>
+            <p>
+              There is an article, <em>Airbnb&rsquo;s Trip to Linaria</em>, where the
+              process and reasons for switching to this solution are described.
+            </p>
+            
+            <h4>Panda CSS</h4>
+            <p>
+              And the last but not least &ndash; Panda CSS. It is a CSS-in-JS engine
+              that generates atomic CSS at build time. It&rsquo;s a flexible solution
+              that can be used in many different environments (raw CSS with just tokens
+              as CSS variables, or CSS-in-JS with React). A few of its features:
+            </p>
+            <ul class="article-list">
+              <li><strong>Codegen</strong> &mdash; generate new CSS utilities for your project based on the configuration file,</li>
+              <li><strong>Type safety</strong> &mdash; for CSS properties and design tokens,</li>
+              <li><strong>Performance</strong> &mdash; atomic CSS,</li>
+              <li><strong>Developer experience</strong> &mdash; patterns, recipes, design tokens, shorthands,</li>
+              <li><strong>Modern CSS</strong> &mdash; layers, CSS variables, modern selectors.</li>
+            </ul>
+            
+            <h3 id="rx-unified">CSS in JS &ndash; Unified language</h3>
+            <p>
+              As a CSS developer, I have mixed feelings when looking at CSS in JS. This
+              is not something I&rsquo;m used to when writing styles in SCSS. This does
+              not mean, however, that this approach should be rejected.
+            </p>
+            <p>
+              A very interesting position was presented by the previously mentioned Mark
+              Dalgleish in his article <em>A Unified Styling Language</em>, where he
+              lists the advantages of having CSS in JS. To sum up:
+            </p>
+            <ul class="article-list">
+              <li>scoped styles,</li>
+              <li>critical CSS (in CSS-in-JS it&rsquo;s built in, not opt-in),</li>
+              <li>smarter optimisations (e.g. atomic CSS),</li>
+              <li>package management &ndash; a chance to share styles as modules and low-level functions, the same as JavaScript modules (like polished.js.org).</li>
+            </ul>
+            <p>Comparing the world of JavaScript with CSS, he wrote:</p>
+            <blockquote>
+              <p>&ldquo;The JavaScript tooling is so mature (&hellip;) We have different constructs in that space and that&rsquo;s actually more ergonomic to me as a developer to not have to jump across these language divides (&hellip;) Finally it&rsquo;ll compile to CSS.&rdquo;</p>
+              <footer>Mark Dalgleish <span>A Unified Styling Language</span></footer>
+            </blockquote>
+            <p>And regarding CSS:</p>
+            <blockquote>
+              <p>&ldquo;The deeper I went into that world of writing real, design system level, reusable mix-ins and so on, it was getting to the point where I could barely read the code I was writing, and it was really heavy duty. I just felt like I was in a whole different environment compared to when I was in the JS world.&rdquo;</p>
+              <footer>Mark Dalgleish <span>A Unified Styling Language</span></footer>
+            </blockquote>
+            <p>
+              This approach to the problem makes me look at CSS in JS differently. And I
+              admit that he is right.
+            </p>
+            
+            <h3 id="rx-alternatives">Alternatives</h3>
+            <p>
+              Of course, CSS in JS is not a silver bullet for all the CSS problems.
+              Luckily, we have other solutions!
+            </p>
+            
+            <h4>CSS Modules</h4>
+            <p>
+              The first one I want to draw attention to is CSS Modules (from the one and
+              only Mark Dalgleish). In my opinion, they are best used in the form of
+              SCSS modules. Benefits? We get scoped classes, regular CSS, linter
+              support, etc. &ndash; everything a CSS Developer is used to.
+            </p>
+            <p>
+              Sam Magura, maintainer of Emotion (a CSS in JS solution), in the article
+              <em>Why We&rsquo;re Breaking Up with CSS-in-JS</em> makes a detailed
+              comparison of CSS Modules with CSS in JS. He points out that in terms of
+              performance, CSS Modules are the best solution, because:
+            </p>
+            <blockquote>
+              <p>&ldquo;Even in modern CSS in JS libraries like (Linaria, Vanilla Extract, Compiled) styles are still inserted when a component mounts for the first time, which forces the browser to recalculate the styles on every DOM node.&rdquo;</p>
+              <footer>Sam Magura <span>Why We&rsquo;re Breaking Up with CSS-in-JS</span></footer>
+            </blockquote>
+            
+            <h4>Tailwind CSS</h4>
+            <p>
+              There is of course Tailwind CSS &ndash; a functional CSS solution. Since it
+              is Just-in-Time, it is very effective, and again a quote &ndash; this time
+              from Kent C. Dodds:
+            </p>
+            <blockquote>
+              <p>&ldquo;&hellip; it makes it so easy for me to have a maintainable and consistent styling solution all in around 12kbps of CSS for the whole site.&rdquo;</p>
+              <footer>Kent C. Dodds</footer>
+            </blockquote>
+            <p>
+              Wars are being fought over whether to use it or not. I understand all the
+              advantages from the point of view of a front-end developer, but for me as
+              a CSS Developer this is not a dream approach.
+            </p>
+            
+            <h3 id="rx-libraries">Component libraries</h3>
+            <p>
+              So much for different methods. Since we usually use component libraries in
+              our projects, let&rsquo;s look at the two most popular ones:
+            </p>
+            <ul class="article-list">
+              <li><strong>MUI</strong> (based on Emotion / styled-components),</li>
+              <li><strong>Chakra UI</strong> (Emotion / styled-system).</li>
+            </ul>
+            <p>
+              The styling of all components is based on the configuration file, so it
+              is very important to familiarise yourself with its structure and, of
+              course, the documentation of each library.
+            </p>
+            <p>
+              The authors of these libraries are aware of the runtime footprint caused
+              by style computations, and they recommend comparing with alternatives
+              before making the decision. However, for most small or medium data-driven
+              applications those libraries are a great choice. In my opinion, Chakra UI
+              is a great choice.
+            </p>
+            
+            <h3 id="rx-headless">Headless</h3>
+            <p>
+              How about a flexible component library without a styling solution? Here
+              come the headless components. Again, the ones worth paying attention to
+              are:
+            </p>
+            <ul class="article-list">
+              <li><strong>React Aria</strong> (Adobe),</li>
+              <li><strong>Radix UI &ndash; Primitives</strong> (Vercel),</li>
+              <li><strong>Ark</strong> (Chakra UI).</li>
+            </ul>
+            <p>
+              Comparing npm trends, Radix is more popular. But I would like to point out
+              that React Aria is surprising because of how complete and flexible the
+              solution is. It has great support for accessibility and is currently our
+              first choice. As of December 2023, it changed its status to General
+              Availability, so this is probably the initial phase of its popularity.
+            </p>
+            
+            <h3 id="rx-summary">Summary</h3>
+            <p>
+              It was a very high-level journey through the React and CSS topic. At the
+              end, once more: pay attention to styling solutions like SCSS Modules,
+              Linaria, Panda or Tailwind CSS. Regarding component libraries, go and
+              check Chakra UI (with default styling) or React Aria (headless). While
+              working on CSS we can&rsquo;t forget about the npm <code>classnames</code>
+              package &ndash; the best class management tool.
+            </p>
+            <p>
+              As always on the front-end &ndash; there is a lot going on and there is
+              still a lot for a CSS Developer to learn. The technology is developing,
+              the earth is spinning&hellip;
+            </p>
+            
+            <h3 id="rx-links">Links, more links</h3>
+            <ul class="article-list">
+              <li>Absolutely Awesome React Components &amp; Libraries</li>
+              <li>A thorough analysis of CSS-in-TS</li>
+              <li>CSS in JS performance</li>
+              <li>Why would I choose Panda CSS?</li>
+            </ul>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
