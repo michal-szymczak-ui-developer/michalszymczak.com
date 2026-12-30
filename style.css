@@ -164,10 +164,28 @@ h1 {
 }
 
 .role {
-  margin: 0.25rem 0 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   color: var(--muted);
   font-size: 1.625rem;
 }
+.role-arrow {   /* a 14px disc in the Primary colour with a small chevron: the role opens the "about me" window */
+  display: inline-grid; place-items: center;
+  width: 16px; height: 16px; margin-left: 0.125rem;
+  border-radius: 50%;
+  background: var(--g-color-primary);
+  vertical-align: 0.14em;
+  transition: transform 0.2s;
+}
+.role-arrow::before {
+  content: "";
+  width: 4px; height: 4px;
+  margin-left: -2px;
+  border-top: 2px solid var(--gray-1000); border-right: 2px solid var(--gray-1000);
+  transform: rotate(45deg);
+}
+.avatar-btn:hover .role-arrow, .avatar-btn:focus-visible .role-arrow { transform: translateX(3px); }
 
 h2 {
   margin: 0 0 1.5rem;
@@ -648,30 +666,52 @@ html.dsn-dragging, html.dsn-dragging * { cursor: grabbing !important; user-selec
 :root {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 -.09'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --bg-glow-1: 0.13;
-  --bg-glow-2: 0.09;
+  --bg-glow-2: 0.11;
 }
 html[data-theme="light"] {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .32 -.09'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --bg-glow-1: 0.12;
-  --bg-glow-2: 0.08;
+  --bg-glow-1: 0.22;
+  --bg-glow-2: 0.18;
 }
-body::before {
+/* the glows drift slowly and breathe: registered properties, so the browser can animate the gradient positions and strength */
+@property --bg-x1 { syntax: "<percentage>"; inherits: false; initial-value: 12%; }
+@property --bg-y1 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --bg-k1 { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --bg-x2 { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --bg-y2 { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --bg-k2 { syntax: "<number>"; inherits: false; initial-value: 1; }
+@keyframes bg-drift-1 {
+  0%   { --bg-x1: 6%;  --bg-y1: -6%; --bg-k1: 0.75; }
+  50%  { --bg-x1: 30%; --bg-y1: 14%; --bg-k1: 1.35; }
+  100% { --bg-x1: 16%; --bg-y1: 28%; --bg-k1: 0.9; }
+}
+@keyframes bg-drift-2 {
+  0%   { --bg-x2: 104%; --bg-y2: 106%; --bg-k2: 1.25; }
+  50%  { --bg-x2: 76%;  --bg-y2: 84%;  --bg-k2: 0.7; }
+  100% { --bg-x2: 92%;  --bg-y2: 64%;  --bg-k2: 1.15; }
+}
+body::before {   /* the gradient */
   content: "";
   position: fixed; inset: 0; z-index: -2; pointer-events: none;
   background:
-    var(--grain) 0 0 / 240px 240px,
-    radial-gradient(ellipse 70% 60% at 12% 0%, hsl(var(--g-color-primary-h) 70% 55% / var(--bg-glow-1)), transparent 70%),
-    radial-gradient(ellipse 60% 55% at 100% 100%, hsl(var(--g-color-tertiary-h) 70% 55% / var(--bg-glow-2)), transparent 70%),
+    radial-gradient(ellipse 70% 60% at var(--bg-x1) var(--bg-y1), hsl(var(--g-color-primary-h) 70% 55% / calc(var(--bg-glow-1) * var(--bg-k1))), transparent 70%),
+    radial-gradient(ellipse 60% 55% at var(--bg-x2) var(--bg-y2), hsl(var(--g-color-tertiary-h) 70% 55% / calc(var(--bg-glow-2) * var(--bg-k2))), transparent 70%),
     linear-gradient(180deg, transparent 0%, hsl(var(--g-gray-h) var(--g-gray-s) 4% / 0.18) 100%);
+  animation: bg-drift-1 41s ease-in-out infinite alternate, bg-drift-2 57s ease-in-out infinite alternate;
+}
+body::after {   /* the grain: it stays still */
+  content: "";
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: var(--grain) 0 0 / 240px 240px;
 }
 html[data-theme="light"] body::before {
   background:
-    var(--grain) 0 0 / 240px 240px,
-    radial-gradient(ellipse 70% 60% at 12% 0%, hsl(var(--g-color-primary-h) 80% 60% / var(--bg-glow-1)), transparent 70%),
-    radial-gradient(ellipse 60% 55% at 100% 100%, hsl(var(--g-color-tertiary-h) 80% 60% / var(--bg-glow-2)), transparent 70%),
+    radial-gradient(ellipse 70% 60% at var(--bg-x1) var(--bg-y1), hsl(var(--g-color-primary-h) 80% 60% / calc(var(--bg-glow-1) * var(--bg-k1))), transparent 70%),
+    radial-gradient(ellipse 60% 55% at var(--bg-x2) var(--bg-y2), hsl(var(--g-color-tertiary-h) 80% 60% / calc(var(--bg-glow-2) * var(--bg-k2))), transparent 70%),
     linear-gradient(180deg, transparent 0%, hsl(var(--g-gray-h) var(--g-gray-s) 80% / 0.25) 100%);
 }
-html[data-theme="light"] body::before { z-index: 0; }   /* the light canvas is opaque (it is inverted), so its gradient and grain lie over it, under the content */
+html[data-theme="light"] body::before, html[data-theme="light"] body::after { z-index: 0; }   /* the light canvas is opaque (it is inverted), so its gradient and grain lie over it, under the content */
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
 
 /* Bottom-right dock: two round buttons, the primary colour and the dark / light mode. They look 28px, the area that reacts is 44px */
 .dock { position: fixed; right: calc(1.25rem - 8px); bottom: calc(1.25rem - 8px); z-index: 3; display: flex; align-items: center; gap: 0.25rem; }
