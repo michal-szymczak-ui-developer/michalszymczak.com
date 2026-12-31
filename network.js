@@ -28,11 +28,11 @@
   const NODE_SPREAD = 1.5;          // the points of the web sit this many times further from the cluster
   const Z_SPREAD = 1.3;             // the web is stretched along the Z axis (depth) by this factor
   const WEB_RADIUS = 11;            // radius of the sheet of nodes (world units)
-  const WEB_NODES = 46;            // scattered nodes around the cluster
-  const WEB_MIN_DIST = 1.35;        // minimum distance between scattered nodes
+  const WEB_NODES = 50;            // scattered nodes around the cluster
+  const WEB_MIN_DIST = 0.35;        // minimum distance between scattered nodes
   const GLASS_SPHERES = 30;         // of the scattered nodes: glass spheres (the rest are small bright dots)
   const BOKEH_ORBS = 6;             // big soft out-of-focus orbs near the edges
-  const CLUSTER_WEB_NODES = 10;     // extra small nodes in a halo around the cluster, so many lines run into it
+  const CLUSTER_WEB_NODES = 30;     // extra small nodes in a halo around the cluster, so many lines run into it
   const PERIPH_NEAR = 6.5 * NODE_SPREAD;          // lines and nodes further than this from the cluster start to fade...
   const PERIPH_FAR = 15 * NODE_SPREAD;            // ...and are at their faintest at this distance
   const PERIPH_FADE = 0.75;         // how much of their brightness is lost out on the periphery
@@ -49,9 +49,9 @@
   const BLUR_RANGE = 0.4;           // ...and are fully blurred (times BLUR_MAX) this much bigger
   const BLUR_MAX = 0.8;             // 0 = crisp glass, 1 = a soft flat disc
   const BLUR_SHRINK = 0.28;         // out-of-focus spheres are drawn this much smaller (at full blur)
-  const CLUSTER_RADIUS = 1.56;      // geodesic cluster (its size before it is flattened)
-  const SHELL_ALPHA = 0.07;         // opacity of the cluster's shell: a translucent surface stretched between its connecting lines
-  const CLUSTER_FLAT = 0.95;        // vertical squash: 1 = a ball, smaller = a flatter disc that blends into the web
+  const CLUSTER_RADIUS = 2;      // geodesic cluster (its size before it is flattened)
+  const SHELL_ALPHA = 0.06;        // opacity of the cluster's shell: a translucent surface stretched between its connecting lines
+  const CLUSTER_FLAT = 0.9;        // vertical squash: 1 = a ball, smaller = a flatter disc that blends into the web
   const CLUSTER_CENTER = [2.4, 0.2, -1.6];   // the cluster sits off-centre, inside the web (world x, y, z)
   const FOCUS_NEAR = 2.5;           // depth of field: distance from the focal plane (the cluster) that stays sharp...
   const FOCUS_FAR = 11;             // ...and the distance at which things are fully out of focus
@@ -81,7 +81,7 @@
     "Tokens", "Components", "Patterns", "Consistency", "Documentation", "Testing",
     "A11Y", "Collaboration"];
   const LABEL_REACH = 30;           // px: leader line from the point to its text
-  const SPARKS = 12;                 // slow free-floating particles with no lines (always visible, drifting near the cluster)
+  const SPARKS = 10;                 // slow free-floating particles with no lines (always visible, drifting near the cluster)
   // fixed places of particles on the screen (x: -1 left .. 1 right, y: -1 bottom .. 1 top), by index
   const SPARK_PLACES = [[0.75, -0.6], [-0.22, -0.6], [-0.66, 0.86]];   // start places on the screen (-1..1), in the order of SPARK_LABELS: "Forgotten rule" 7/8 of the width from the left and 4/5 of the height from the top; "Unused token" lower middle; "Accessibility gap" at the top left; after that they belong to the scene
   const ATTRACT_IN = 130;           // a point of the web within this many px of the pointer is drawn towards it (lightly)
@@ -98,7 +98,7 @@
   const PULSE_SPEED = 2.0;          // world units per second (inside the cluster)
   const PULSE_OUTER = 0.6;          // outside the cluster the signals travel at this share of that speed (twice as slow)
   const CLUSTER_LINE = 0.5;         // the bonds inside the cluster are drawn at this share of their brightness (and carry no signals)
-  const OUTER_LINE = 0.65;          // lines outside the cluster are drawn at this share of their brightness
+  const OUTER_LINE = 0.75;          // lines outside the cluster are drawn at this share of their brightness
   const MAX_PULSES = 160;
   const TRAIL = 1;                  // points per pulse: only a faint head, the tail is a line streak (see PULSE_SEGS)
   const RAY_MAX = 6;                // soft rays from a hovered point to its neighbours
@@ -1633,8 +1633,10 @@ void main() { gl_FragColor = vOut; }`;
       this._lm.setFromMatrix4(this.camera.matrixWorldInverse.clone().multiply(this.group.matrixWorld)).transpose();
       this._ld.set(-0.55, 0.65, 0.52).applyMatrix3(this._lm).normalize();
       const L = this._ld;
-      const dark = [lc[0] * 0.25, lc[1] * 0.25, lc[2] * 0.3];
-      const bright = mix3(lc, [1, 1, 1], 0.6);
+      // the shell is in the Primary colour: shadowed faces deep and saturated, lit ones lighter
+      const pr = this.primary;
+      const dark = [pr[0] * 0.5, pr[1] * 0.5, pr[2] * 0.5];
+      const bright = mix3(pr, [1, 1, 1], 0.3);
       for (let f = 0; f < faces.length; f++) {
         const tri = faces[f], A = this.nodes[tri.ids[0]].pos, B = this.nodes[tri.ids[1]].pos, C = this.nodes[tri.ids[2]].pos;
         const ux = B.x - A.x, uy = B.y - A.y, uz = B.z - A.z, vx = C.x - A.x, vy = C.y - A.y, vz = C.z - A.z;
@@ -1644,7 +1646,9 @@ void main() { gl_FragColor = vOut; }`;
         if (nx * mx + ny * my + nz * mz < 0) { nx = -nx; ny = -ny; nz = -nz; }   // outward
         const lam = Math.max(0, nx * L.x + ny * L.y + nz * L.z);   // 0 = turned away from the light, 1 = facing it
         const t = Math.pow(lam, 0.8);
-        const a = SHELL_ALPHA * (0.35 + 1.5 * t) * tri.f * (1);   // triangles fade in and out as bonds form and snap
+        // a wide spread of opacity: by the light, and by a fixed random share per face; triangles fade in and out as bonds form and snap
+        const jit = (Math.sin(tri.ids[0] * 12.9898 + tri.ids[1] * 78.233 + tri.ids[2] * 37.719) * 43758.5453) % 1;
+        const a = SHELL_ALPHA * (0.12 + 2.6 * t) * (0.45 + 1.1 * Math.abs(jit)) * tri.f;
         for (let k = 0; k < 3; k++) {
           const o = f * 9 + k * 3, P = k === 0 ? A : k === 1 ? B : C;
           this.shellPos[o] = P.x; this.shellPos[o + 1] = P.y; this.shellPos[o + 2] = P.z;

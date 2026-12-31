@@ -50,6 +50,7 @@ jobs:
             **/node_modules/**
             marketing/**
             articles/source/**
+            cv/**
             package.json
             package-lock.json
             README.md
