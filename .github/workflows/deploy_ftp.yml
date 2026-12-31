@@ -51,6 +51,7 @@ jobs:
             marketing/**
             articles/source/**
             cv/**
+            old-work/build.js
             package.json
             package-lock.json
             README.md

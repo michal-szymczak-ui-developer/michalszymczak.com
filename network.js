@@ -804,7 +804,6 @@ void main() { gl_FragColor = vOut; }`;
       this.pulseColor = mix3(this.primary, [1, 1, 1], 0.7);
       // greys share the hue of the primary colour
       this.greys = [0.55, 0.72, 0.9].map((v) => hslToRgb(h, 0.1, v));
-      this.hue = h;
       const c = parseColor(getComputedStyle(document.body).backgroundColor) || parseColor(cs.backgroundColor);
       if (c) this.paper = c;
       // light theme: the scene is drawn as before (light on dark) and the canvas is inverted by CSS, so the lines and points
@@ -1715,7 +1714,6 @@ void main() { gl_FragColor = vOut; }`;
       const side = sm(0.02, SIDE_DONE, p);                                                   // 0 at the top -> 1 once the cluster sits at the side
       const zoom = (ZOOM_START + (1 - ZOOM_START) * e) * (1 + (SIDE_ZOOM - 1) * side);
       if (this.veil) this.veil.style.opacity = (DIM_MAX * sm(0.02, 0.7, p)).toFixed(3);       // everything darkens as the page scrolls
-      this.zoomNow = zoom;
       const hw = base.halfW / zoom, hh = base.halfH / zoom;
       let cx = -base.shift, cy = 0;
       if (cv) {

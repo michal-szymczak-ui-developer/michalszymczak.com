@@ -65,7 +65,6 @@
   --g-color-primary-l: 50%;
   --g-color-primary-a: 100%;   /* opacity of the primary colour everywhere it is used */
   --g-color-primary: hsl(var(--g-color-primary-h) var(--g-color-primary-s) var(--g-color-primary-l) / var(--g-color-primary-a));
-  --danger: hsl(358 78% 56%);   /* problems and warnings; does not depend on Primary */
   --accent: var(--g-color-primary);   /* headings, intro phrase underline */
   --accent-light: hsl(var(--g-color-primary-h) 90% 88% / var(--g-color-primary-a));
 
@@ -200,7 +199,6 @@ p { margin: 0 0 1rem; }
 
 .lead { font-size: var(--fs-intro); line-height: var(--lh-intro); letter-spacing: -0.05em; font-weight: 700; }
 
-.muted { color: var(--muted); }
 
 ul { margin: 0; padding: 0; list-style: none; }
 li { margin-bottom: 0.25rem; }
@@ -208,22 +206,6 @@ li { margin-bottom: 0.25rem; }
 
 /* Employment */
 
-.job dl {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.5rem 2rem;
-  margin: 0;
-  font-size: 1.625rem;
-}
-.job dt {
-  color: var(--muted);
-  font-size: 1.0625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  align-self: center;
-}
-.job dd { margin: 0; }
-.job dd.todo { color: var(--muted); }
 
 /* Accenture: text left, image right (dark panel; colours and type taken from the design) */
 .job { border-top: 1px solid var(--gray-900); }
@@ -301,20 +283,6 @@ li { margin-bottom: 0.25rem; }
 }
 
 /* Tool / technology badges */
-.badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
-.badges li {
-  margin: 0;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--a-border);
-  border-radius: 999px;
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
-  font-weight: 400;
-  color: var(--a-label);
-  background: var(--surface);
-  transition: border-color 0.2s, color 0.2s;
-}
-.badges li:hover { border-color: var(--secondary); color: var(--secondary-light); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -323,7 +291,7 @@ li { margin-bottom: 0.25rem; }
 .roles .logo a:hover img, .roles .logo a:focus-visible img { filter: brightness(1) invert(0); }
 .roles .logo a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* Personal projects: cards in two columns, image on the left and text on the right */
+/* Projects, articles and workshops: text cards in two columns */
 .projects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -333,15 +301,12 @@ li { margin-bottom: 0.25rem; }
 .card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   border-radius: 0.75rem;
   overflow: hidden;
   background: color-mix(in srgb, var(--surface) 55%, transparent);   /* slightly see-through, the background shows faintly */
   transition: background-color 0.2s;
 }
-.card-media { grid-column: 1; grid-row: 1; position: relative; align-self: start; }   /* the whole image, at its own proportions */
-.card-img { display: block; width: 100%; height: auto; }
-.card-body { grid-column: 2; grid-row: 1; padding: 1.5rem; }
+.card-body { padding: 1.5rem; }
 .card h3 {
   margin: 0;
   font-size: var(--fs-entry);
@@ -358,10 +323,6 @@ li { margin-bottom: 0.25rem; }
 
 @media (max-width: 1023px) {
   .projects { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 599px) {
-  .card { grid-template-columns: minmax(0, 1fr); }   /* very narrow screens: image on top */
-  .card-body { grid-column: 1; grid-row: 2; }
 }
 
 /* Card that opens a modal */
@@ -428,11 +389,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .modal-content .article-list { list-style: none; padding-left: 0; }
 .modal-content .article-list li { position: relative; margin: 0 0 0.75rem; padding-left: 1.5rem; }
 .modal-content .article-list li::before { content: ""; position: absolute; left: 0.25rem; top: 0.7em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--secondary); }
-.modal-content .author { margin-top: 3rem; padding: 1.5rem; border: 1px solid var(--gray-800); border-radius: 0.75rem; background: var(--surface); }
-.modal-content .author p { margin: 0 0 0.75rem; font-size: 1.0625rem; }
-.modal-content .author p:last-child { margin-bottom: 0; }
-.modal-content .author .author-name { margin: 0; font-size: 1.375rem; font-weight: 500; color: var(--text); }
-.modal-content .author .author-role { margin-bottom: 1rem; color: var(--gray-500); }
 
 /* "About me" modal */
 .modal--small { width: min(32rem, calc(100% - 2rem)); }
@@ -611,9 +567,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .about-photo-wrap { display: block; width: 8rem; height: 8rem; margin: 0 0 1.5rem; }
 .about-photo-wrap::after { inset: 0; border-radius: 50%; }
 .about-photo-wrap .about-photo { margin: 0; }
-.card-media::after { inset: 0; }   /* the tint covers exactly the image */
-.card:has(.card-img--empty) .card-media::after { display: none; }
-.card:hover .card-media::after, .card:has(a:focus-visible) .card-media::after, .card:has(.card-open:focus-visible) .card-media::after { opacity: 0; }
 
 .picker-reset {
   margin-top: 1.25rem; padding: 0.125rem 0.75rem;
@@ -755,3 +708,29 @@ html[data-theme="light"] .picker-toggle::before, html[data-theme="light"] .theme
 html[data-theme="light"] .client-logos img { filter: grayscale(1) brightness(0.6); opacity: 0.55; }
 html[data-theme="light"] .client-logos li:hover img { filter: none; opacity: 1; }
 @media (hover: none) { .client-logos img { opacity: 0.6; } }
+
+/* Old work: the link next to the Experience heading, and the Masonry gallery page */
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 1.5rem; margin: 0 0 1.5rem; }
+.section-head h2 { margin: 0; }
+.section-link { padding: 0.35rem 0.9rem; border: 1px solid var(--gray-800); border-radius: 999px; background: color-mix(in srgb, var(--surface) 55%, transparent); color: var(--secondary); font-size: var(--fs-label); line-height: var(--lh-label); text-decoration: none; white-space: nowrap; transition: border-color 0.2s, color 0.2s; }
+.section-link:hover { border-color: var(--secondary); color: var(--secondary-light); }
+.section-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.ow-lead { max-width: 40rem; margin: 0; color: var(--gray-400); }
+
+/* The gallery page: Masonry that fills the whole width inside the side gaps of the page (2rem), 1rem between the images, no rounded corners.
+   The columns are never wider than the files (630 px), so on a wide screen there are more of them. Every image has width and height,
+   so nothing jumps while the images load lazily. */
+.ow-page { margin: 0; padding-left: 2rem; padding-right: 2rem; }
+.ow-grid { list-style: none; margin: 2rem 0 0; padding: 0; column-width: 630px; column-gap: 1rem; }   /* the side gaps are the 2rem padding of the page (the same as the title); the columns are the fallback without JavaScript */
+body:has(.ow-page)::before { animation: none; }   /* the page behind 90+ images does not need the moving gradient */
+.ow-item { position: relative; break-inside: avoid; margin: 0 0 1rem; }   /* 1rem between the images */
+.ow-item img { display: block; width: 100%; height: auto; }
+/* with JavaScript (old-work/gallery.js) the images are placed row by row: the next one goes to the shortest column */
+.ow-grid.is-masonry { position: relative; columns: auto; }
+.ow-grid.is-masonry .ow-item { position: absolute; margin: 0; }   /* gaps are set by the script */
+.ow-grid.is-masonry .ow-item img { height: 100%; }
+/* the type of work: a small light grey badge in the bottom right corner, only when the pointer is over the image */
+.ow-badge { position: absolute; right: 0.5rem; bottom: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: hsl(var(--g-gray-h) var(--g-gray-s) 90%); color: hsl(var(--g-gray-h) var(--g-gray-s) 8%); font-size: 12px; line-height: 1.5; font-weight: 500; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.ow-item:hover .ow-badge { opacity: 1; }
+@media (hover: none) { .ow-badge { opacity: 0.85; } }   /* touch screens have no hover: the badge stays visible there */

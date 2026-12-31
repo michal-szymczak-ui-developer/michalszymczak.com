@@ -5,7 +5,8 @@
   "main": "index.html",
   "scripts": {
     "dev": "npx --yes live-server --port=5500 --ignore=node_modules,.git",
-    "cv": "node cv/build.js"
+    "cv": "node cv/build.js",
+    "old-work": "node old-work/build.js"
   },
   "repository": {
     "type": "git",
