@@ -114,6 +114,8 @@
   const AUTO_YAW = 0.03;            // rad/s: the whole scene turns slowly by itself (one turn in ~3.5 min), so every label comes to the front
 
   const DRAG_YAW = 0.006, DRAG_PITCH = 0.004;   // rad per pixel dragged
+  const DRAG_FOLLOW = 7;            // 1/s: how fast the view follows the pointer (lower = softer; the pointer events only move a target)
+  const SPIN_DECAY = 2.0;           // 1/s: how slowly the turn dies out after letting go
   const SCROLL_YAW = 0.5;           // radians the whole network turns around the vertical axis per screen height scrolled (y)
   const SCROLL_PITCH = 0.28;        // amplitude of the tilt forwards and back while scrolling (x)
   const SCROLL_ROLL = 0.14;         // amplitude of the roll while scrolling (z)
@@ -303,7 +305,7 @@ void main() { gl_FragColor = vOut; }`;
       this.pointer = { x: 0, y: 0, active: false, onBackground: false };
       this.mouse = { x: 0, y: 0, sx: 0, sy: 0 };
       this.hoverNode = -1; this.rayNode = -1;
-      this.autoYaw = 0; this.dragYaw = 0; this.dragPitch = 0; this.spinVel = 0; this.drag = null;
+      this.autoYaw = 0; this.dragYaw = 0; this.dragPitch = 0; this.dragYawT = 0; this.dragPitchT = 0; this.spinVel = 0; this.drag = null;
       this.waveTimer = 0.3;
       this.pulses = [];
       this.rng = mulberry32(20260501);
@@ -1087,8 +1089,9 @@ void main() { gl_FragColor = vOut; }`;
 
       // camera: the isometric view, a slow sway and a little parallax from the mouse
       const k = this.reduced ? 1 : 0.06;
-      this.mouse.sx += (this.mouse.x - this.mouse.sx) * k;
-      this.mouse.sy += (this.mouse.y - this.mouse.sy) * k;
+      const dragging = this.drag && this.drag.moved;   // while dragging, the pointer must not also move the view through the parallax
+      this.mouse.sx += ((dragging ? 0 : this.mouse.x) - this.mouse.sx) * k;
+      this.mouse.sy += ((dragging ? 0 : this.mouse.y) - this.mouse.sy) * k;
       const sway = Math.sin((t / ORBIT_PERIOD) * Math.PI * 2) * ORBIT_ANGLE * move;
       // while the page scrolls the whole network turns in all three axes (smoothed, so wheel steps do not jerk it)
       const still = this.dim || this.reduced;
@@ -1101,7 +1104,13 @@ void main() { gl_FragColor = vOut; }`;
       // slow turn by itself, plus whatever the visitor has dragged (with a little inertia after letting go)
       const adt = this.running ? (this.dt || 0) : 0;
       if (!this.dim && !this.reduced && !this.drag) this.autoYaw += adt * AUTO_YAW;
-      if (!this.drag && Math.abs(this.spinVel) > 1e-4) { this.dragYaw += this.spinVel * adt; this.spinVel *= Math.exp(-adt * 2.2); }
+      // the pointer only moves a TARGET; the view eases towards it every frame (no jumps from bursty mouse events), and keeps coasting after letting go
+      if (!this.drag && Math.abs(this.spinVel) > 1e-4) { this.dragYawT += this.spinVel * adt; this.spinVel *= Math.exp(-adt * SPIN_DECAY); }
+      if (adt > 0) {
+        const f = 1 - Math.exp(-adt * DRAG_FOLLOW);
+        this.dragYaw += (this.dragYawT - this.dragYaw) * f;
+        this.dragPitch += (this.dragPitchT - this.dragPitch) * f;
+      } else { this.dragYaw = this.dragYawT; this.dragPitch = this.dragPitchT; }
       const az = ISO_AZIMUTH + sway + this.mouse.sx * 0.08 + yaw + this.autoYaw + this.dragYaw;
       const el = Math.max(0.12, Math.min(1.2, ISO_ELEVATION + Math.sin((t / ORBIT_PERIOD) * Math.PI * 2 + 1.3) * 0.03 * move - this.mouse.sy * 0.05 + pitch + this.dragPitch));
       const D = this.camDist;
@@ -1353,10 +1362,13 @@ void main() { gl_FragColor = vOut; }`;
           this.hoverNode = -1;
         }
         if (d.moved) {
-          this.dragYaw += dx * DRAG_YAW;
-          this.dragPitch = clamp(this.dragPitch + dy * DRAG_PITCH, -0.55, 0.7);
-          const dt = Math.max(0.008, (now - d.t) / 1000);
-          this.spinVel = clamp(0.6 * this.spinVel + 0.4 * (dx * DRAG_YAW) / dt, -3, 3);
+          this.dragYawT += dx * DRAG_YAW;
+          this.dragPitchT = clamp(this.dragPitchT + dy * DRAG_PITCH, -0.55, 0.7);
+          // velocity: averaged over ~120 ms of real time, so one burst of events does not launch the scene
+          const dt = Math.max(0.016, (now - d.t) / 1000);
+          const w = 1 - Math.exp(-dt / 0.12);
+          this.spinVel = clamp(this.spinVel + ((dx * DRAG_YAW) / dt - this.spinVel) * w, -1.6, 1.6);
+          d.lastMove = now;
         }
         d.x = e.clientX; d.y = e.clientY; d.t = now;
       }
@@ -1387,6 +1399,7 @@ void main() { gl_FragColor = vOut; }`;
     _onUp() {
       const d = this.drag;
       if (!d) return;
+      if (performance.now() - (d.lastMove || 0) > 90) this.spinVel = 0;   // the pointer rested before letting go: stay still
       this.drag = null;
       document.documentElement.classList.remove('dsn-dragging');
       if (!this.running) this._draw();

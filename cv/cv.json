@@ -11,7 +11,8 @@
       "skills: collected from the roles, check the list (levels are empty)",
       "references: all 15 testimonials from the site; the PDF does not print them",
       "publications[0] (Styling in React): the card on the site still has 'Summary TODO'"
-    ]
+    ],
+    "outsideWork": "Outside of work, I’m a happily married father of three children. I enjoy music, film (Stanley Kubrick, Alex Garland, Denis Villeneuve, Christopher Nolan) and books (Monte Cristo). I do sport: running, cycling and badminton. I am also a gardener."
   },
   "basics": {
     "name": "Michal Szymczak",
@@ -262,16 +263,39 @@
   ],
   "interests": [
     {
+      "name": "Husband, Father of three",
+      "keywords": []
+    },
+    {
       "name": "Music",
       "keywords": []
     },
     {
-      "name": "Badminton",
-      "keywords": []
+      "name": "Sport",
+      "keywords": [
+        "Running",
+        "Cycling",
+        "Badminton"
+      ]
     },
     {
       "name": "Gardening",
       "keywords": []
+    },
+    {
+      "name": "Film",
+      "keywords": [
+        "Stanley Kubrick",
+        "Alex Garland",
+        "Denis Villeneuve",
+        "Christopher Nolan"
+      ]
+    },
+    {
+      "name": "Books",
+      "keywords": [
+        "Monte Cristo"
+      ]
     }
   ],
   "references": [

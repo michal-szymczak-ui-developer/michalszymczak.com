@@ -40,7 +40,8 @@ const skills = (data.skills || []).map((s) => `
   <div class="skill"><h4>${esc(s.name)}</h4><p>${(s.keywords || []).map(esc).join(', ')}</p></div>`).join('');
 
 const languages = (data.languages || []).map((l) => `<li>${esc(l.language)} <span>${esc(l.fluency)}</span></li>`).join('');
-const interests = (data.interests || []).map((i) => esc(i.name)).join(', ');
+const interests = (data.interests || []).map((i) => `<li>${esc(i.name)}${i.keywords && i.keywords.length ? ` <span>${i.keywords.map(esc).join(', ')}</span>` : ''}</li>`).join('');
+const outsideWork = data.meta && data.meta.outsideWork;
 const education = (data.education || []).map((e) => `<li>${esc(e.studyType || '')} ${esc(e.area || '')}<br><span>${esc(e.institution || '')}, ${esc(e.endDate || '')}</span></li>`).join('');
 
 const html = `<!doctype html>
@@ -76,7 +77,8 @@ section + section { margin-top: 6.5mm; }
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm 8mm; }
 .skill h4 { font-size: 8.4pt; font-weight: 500; }
 .skill p, .more p, .more li { font-size: 7.8pt; color: var(--ink); }
-.more { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 6.5mm; break-inside: avoid; }
+.more { display: grid; grid-template-columns: repeat(auto-fit, minmax(60mm, 1fr)); gap: 10mm; margin-top: 6.5mm; break-inside: avoid; }
+.more section + section { margin-top: 0; }
 .more li + li { margin-top: 1mm; }
 .more li span, .url { color: var(--muted); }
 
@@ -116,15 +118,13 @@ section + section { margin-top: 6.5mm; }
   <section><h2>Skills</h2><div class="skills">${skills}</div></section>
   <section><h2>Experience</h2>${jobs}</section>
   <div class="more">
-    <div>
-      ${projects ? `<section><h2>Projects</h2><ul class="list">${projects}</ul></section>` : ''}
-      ${articles ? `<section><h2>Articles</h2><ul class="list">${articles}</ul></section>` : ''}
-    </div>
-    <div>
-      ${languages ? `<section><h2>Languages</h2><ul>${languages}</ul></section>` : ''}
-      ${education ? `<section><h2>Education</h2><ul>${education}</ul></section>` : ''}
-      ${interests ? `<section><h2>Outside work</h2><p>${interests}</p></section>` : ''}
-    </div>
+    ${projects ? `<section><h2>Projects</h2><ul class="list">${projects}</ul></section>` : ''}
+    ${articles ? `<section><h2>Articles</h2><ul class="list">${articles}</ul></section>` : ''}
+  </div>
+  <div class="more">
+    ${languages ? `<section><h2>Languages</h2><ul>${languages}</ul></section>` : ''}
+    ${education ? `<section><h2>Education</h2><ul>${education}</ul></section>` : ''}
+    ${interests ? `<section><h2>Outside work</h2>${outsideWork ? `<p>${esc(outsideWork)}</p>` : `<ul>${interests}</ul>`}</section>` : ''}
   </div>
 </div>
 </body>
@@ -132,6 +132,13 @@ section + section { margin-top: 6.5mm; }
 `;
 
 fs.writeFileSync(htmlPath, html);
+
+// The "Outside work" text must be identical (1:1) in the CV and in the About me modal on the site.
+if (outsideWork) {
+  const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const modal = (page.match(/<dialog[^>]*id="about"[\s\S]*?<\/dialog>/) || [''])[0].replace(/<[^>]+>/g, ' ').replace(/&rsquo;/g, '\u2019').replace(/\s+/g, ' ');
+  if (!modal.includes(outsideWork)) console.warn('WARNING: the "Outside work" text in cv/cv.json differs from the About me modal in index.html - keep them 1:1.');
+}
 
 const candidates = [
   process.env.CHROME_PATH,
