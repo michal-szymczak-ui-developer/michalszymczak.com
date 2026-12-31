@@ -1,0 +1,388 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "meta": {
+    "source": "https://michalszymczak.com (content of index.html)",
+    "language": "en",
+    "format": "JSON Resume 1.0.0 (https://jsonresume.org/schema), with a few extra fields: work[].client, work[].technologies, references[].role, meta.todo. The PDF is built from this file by cv/build.js (npm run cv)",
+    "todo": [
+      "basics.summary: short on purpose, to be expanded later (the PDF shows it as the 'About' paragraph)",
+      "basics.location: not given, fill in if it should be on the CV",
+      "education, certificates: not on the website, add them",
+      "skills: collected from the roles, check the list (levels are empty)",
+      "references: all 15 testimonials from the site; the PDF does not print them",
+      "publications[0] (Styling in React): the card on the site still has 'Summary TODO'"
+    ]
+  },
+  "basics": {
+    "name": "Michal Szymczak",
+    "label": "Design Engineer",
+    "image": "https://michalszymczak.com/assets/images/Michal.Szymczak.jpg",
+    "email": "kontakt@michalszymczak.com",
+    "phone": "+48 691 361 468",
+    "url": "https://michalszymczak.com",
+    "summary": "Design Engineer with over 25 years of experience in IT, working at the sweet spot between design and development. Currently focused on Design Systems and making them ready for AI agents.",
+    "location": {
+      "address": "",
+      "postalCode": "",
+      "city": "",
+      "countryCode": "",
+      "region": ""
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "michał-szymczak-2070bb99",
+        "url": "https://www.linkedin.com/in/micha%C5%82-szymczak-2070bb99/"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Accenture",
+      "position": "Design Engineer",
+      "url": "http://accenture.com/",
+      "startDate": "2026",
+      "client": "Global Big Pharma company",
+      "summary": "The goal: a Design System that AI agents can read.",
+      "highlights": [
+        "MCP servers, Skills, DESIGN.md"
+      ],
+      "technologies": [
+        "Figma",
+        "MCP",
+        "AI agents"
+      ]
+    },
+    {
+      "name": "Accenture",
+      "position": "Design System Consultant",
+      "url": "http://accenture.com/",
+      "startDate": "2024",
+      "client": "Global Big Pharma company",
+      "summary": "Improved the structure of the Design System (Figma, Mendix).",
+      "highlights": [
+        "A new taxonomy (names and structure)",
+        "Primitive and Semantic Tokens, Figma Variables",
+        "New UI components, refactoring existing ones",
+        "Designs for modules, releases and internal messages",
+        "WCAG accessibility tests",
+        "Workshops, articles, documentation"
+      ],
+      "endDate": "2026",
+      "technologies": [
+        "Figma",
+        "Figma Variables",
+        "Design Tokens",
+        "Mendix",
+        "WCAG"
+      ]
+    },
+    {
+      "name": "Objectivity",
+      "position": "Team Leader Senior UI Developer",
+      "url": "http://objectivity.co.uk/",
+      "startDate": "2022",
+      "client": "Global automotive manufacturer",
+      "summary": "Admin panel for the vehicle control system.",
+      "highlights": [
+        "UI layer: CSS architecture, semantic HTML, responsive design",
+        "Accessibility audits and implementation"
+      ],
+      "endDate": "2024",
+      "technologies": [
+        "CSS",
+        "HTML",
+        "WCAG"
+      ]
+    },
+    {
+      "name": "Objectivity",
+      "position": "Senior UI Developer",
+      "url": "http://objectivity.co.uk/",
+      "startDate": "2021",
+      "client": "Big Four consulting company",
+      "summary": "Legal contract checker. Law knowledge base.",
+      "highlights": [
+        "UI layer: CSS architecture, semantic HTML, responsive design",
+        "Supporting developers within the UI",
+        "Mentoring and training team members"
+      ],
+      "endDate": "2022",
+      "technologies": [
+        "CSS",
+        "HTML"
+      ]
+    },
+    {
+      "name": "Objectivity",
+      "position": "UI Developer",
+      "url": "http://objectivity.co.uk/",
+      "startDate": "2019",
+      "client": "Various clients",
+      "summary": "Many projects in different stacks (Angular, React, Mendix) - always the UI layer.",
+      "highlights": [
+        "Internal projects (IDEAapp, booking system)",
+        "Accessibility knowledge base",
+        "Keeping the UI Community of Practice up to date with technology"
+      ],
+      "endDate": "2022",
+      "technologies": [
+        "Angular",
+        "React",
+        "Mendix"
+      ]
+    },
+    {
+      "name": "bestnet.pl",
+      "position": "Designer / Developer",
+      "url": "https://www.best.net.pl/",
+      "startDate": "2002",
+      "client": "More than 600 projects for small, medium and large companies",
+      "summary": "The company where my career started: design (branding, DTP, mostly web design) and layouts (HTML / CSS / RWD).",
+      "highlights": [
+        "Websites in Flash (Macromedia); from 2008 e-commerce for big brands: Lisner, Raben, Chocolissimo, Giacomo Conti, Mount Blanc"
+      ],
+      "endDate": "2019",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "RWD",
+        "Flash (Macromedia)"
+      ]
+    },
+    {
+      "name": "Freelance",
+      "position": "Designer / Developer",
+      "startDate": "2001",
+      "client": "More than 100 clients, small and large",
+      "summary": "Built websites, mostly with WordPress.",
+      "highlights": [
+        "Projects: Uniwersytet Przyrodniczy we Wrocławiu, Zaquad.com, 3xa.pl and many more"
+      ],
+      "technologies": [
+        "WordPress"
+      ]
+    }
+  ],
+  "volunteer": [],
+  "education": [],
+  "awards": [],
+  "certificates": [],
+  "publications": [
+    {
+      "name": "Styling in React",
+      "publisher": "michalszymczak.com",
+      "releaseDate": "2023",
+      "url": "https://michalszymczak.com/articles/styling-in-react/",
+      "summary": "An article on styling approaches in React."
+    },
+    {
+      "name": "The devil's in the details: the benefits of having UI developers in your projects",
+      "publisher": "michalszymczak.com",
+      "url": "https://michalszymczak.com/articles/the-devils-in-the-details/",
+      "summary": "An article on the benefits of having UI developers in your projects."
+    }
+  ],
+  "skills": [
+    {
+      "name": "Design Systems",
+      "level": "",
+      "keywords": [
+        "Design Tokens (Primitive / Semantic)",
+        "Figma",
+        "Figma Variables",
+        "Component libraries",
+        "Taxonomy and naming",
+        "Component testing: linters and automated checks",
+        "Mendix Low-Code library"
+      ]
+    },
+    {
+      "name": "UI Development",
+      "level": "",
+      "keywords": [
+        "HTML (semantic)",
+        "CSS architecture",
+        "Responsive Web Design",
+        "Angular",
+        "React",
+        "WordPress",
+        "Modern CSS (Fluid.UI)"
+      ]
+    },
+    {
+      "name": "Accessibility",
+      "level": "",
+      "keywords": [
+        "WCAG",
+        "Audits",
+        "Implementation with developers",
+        "Workshops and knowledge base"
+      ]
+    },
+    {
+      "name": "AI",
+      "level": "",
+      "keywords": [
+        "Design System readable for AI agents",
+        "AI-driven UI",
+        "AI vibe coding",
+        "Synthesia AI videos"
+      ]
+    },
+    {
+      "name": "Design",
+      "level": "",
+      "keywords": [
+        "Web design",
+        "Branding",
+        "DTP",
+        "UI components"
+      ]
+    },
+    {
+      "name": "Leadership and teaching",
+      "level": "",
+      "keywords": [
+        "Mentoring",
+        "Presentations and workshops",
+        "Articles"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "English",
+      "fluency": "B2"
+    },
+    {
+      "language": "Polish",
+      "fluency": "Native"
+    }
+  ],
+  "interests": [
+    {
+      "name": "Music",
+      "keywords": []
+    },
+    {
+      "name": "Badminton",
+      "keywords": []
+    },
+    {
+      "name": "Gardening",
+      "keywords": []
+    }
+  ],
+  "references": [
+    {
+      "name": "Stephen Nicholas",
+      "role": "John Moores prize winning painter",
+      "reference": "He showed outstanding skills in translating the design ideas into my website."
+    },
+    {
+      "name": "Ewa Czerny",
+      "role": "Architect",
+      "reference": "Our site was created quickly, thanks to knowledge all our problems were resolved after notification."
+    },
+    {
+      "name": "dr inż. Anna Ogły",
+      "role": "Director at CKO, University of Environmental and Life Sciences",
+      "reference": "High executive competence, supported by the ability of accurate analysis."
+    },
+    {
+      "name": "Jerzy Jóźwiak",
+      "role": "President of the Management Board of Ownpower Polska S.A.",
+      "reference": "At each and every step of this project he demonstrated the highest level of professionalism."
+    },
+    {
+      "name": "Małgorzata Jakubowska",
+      "role": "CEO, ladnebebe.pl",
+      "reference": "We appreciate human language in communication, devoid of programming jargon."
+    },
+    {
+      "name": "Małgorzata Pietrawska",
+      "role": "Entero, Design Studio",
+      "reference": "Hiring his company for creating our web site was the best possible choice."
+    },
+    {
+      "name": "Urszula Siembieda",
+      "role": "Project manager, University of Environmental and Life Sciences",
+      "reference": "Always on time, with attention to detail."
+    },
+    {
+      "name": "Michał Bąk",
+      "role": "The Editor-in-chief of 4Trucks",
+      "reference": "His promptness and solidity are the two things especially worth mentioning."
+    },
+    {
+      "name": "Izabela Kaczmarek-Szurek",
+      "role": "Interior Designer, Warsztat Projektowy",
+      "reference": "Cooperation with him was very professional."
+    },
+    {
+      "name": "Agnieszka Brodala",
+      "role": "The Management Board of Familandia Foundation",
+      "reference": "His involvement resulted in a great project, fully corresponding to our conception, both aesthetic and functional."
+    },
+    {
+      "name": "Dominik Tomczak",
+      "role": "Cubesoft Owner",
+      "reference": "He was able to create a beautiful website that gains attention providing all necessary information."
+    },
+    {
+      "name": "Bartłomiej Helwing",
+      "role": "Duoimpresja, a musical duet",
+      "reference": "In our cooperation, we valued his expertise and fast completion of work. We have no doubts we will contract him in the future."
+    },
+    {
+      "name": "Przemysław Pietrawski",
+      "role": "A physiotherapist",
+      "reference": "He is very knowledgeable about the latest trends in web designing and the Internet use behavior psychology."
+    },
+    {
+      "name": "Radek Winkler",
+      "role": "Faceswitch App Owner",
+      "reference": "Reliable work and extensive experience."
+    },
+    {
+      "name": "Jan Siembieda",
+      "role": "A vet",
+      "reference": "If necessary, he offers a nice and prompt technical service."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Fluid.UI",
+      "description": "A modern CSS starter and library. 100% my work: solution, design and documentation.",
+      "url": "https://fluid-ui.michalszymczak.com/",
+      "startDate": "2023",
+      "highlights": [
+        "Solution, design and documentation by me"
+      ],
+      "keywords": [
+        "CSS",
+        "Design System"
+      ]
+    },
+    {
+      "name": "NoBestseller",
+      "description": "A list of recommended books and films, made for my own needs. The result of a few hours of AI vibe coding.",
+      "url": "https://nobestseller.com/",
+      "startDate": "2025",
+      "keywords": [
+        "AI vibe coding"
+      ]
+    },
+    {
+      "name": "Accessibility workshops",
+      "description": "A full-day workshop on accessibility, theory and practice in a nutshell (Performance Objective, 22 January 2022).",
+      "startDate": "2022-01-22",
+      "endDate": "2022-01-22",
+      "keywords": [
+        "WCAG",
+        "Workshop"
+      ]
+    }
+  ]
+}
