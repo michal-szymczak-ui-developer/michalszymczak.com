@@ -15,73 +15,182 @@
     <script>
       // the background animation (three.js + network.js) is only loaded on screens of 1024 px and wider
       (function () {
-        var m = matchMedia("(min-width: 1024px)"), done = false;
+        var m = matchMedia('(min-width: 1024px)'),
+          done = false;
         function go() {
           if (done || !m.matches) return;
           done = true;
-          var a = document.createElement("script");
-          a.src = "vendor/three/three.min.js";
-          a.onload = function () { var b = document.createElement("script"); b.src = "network.js"; document.head.appendChild(b); };
+          var a = document.createElement('script');
+          a.src = 'vendor/three/three.min.js';
+          a.onload = function () {
+            var b = document.createElement('script');
+            b.src = 'network.js';
+            document.head.appendChild(b);
+          };
           document.head.appendChild(a);
         }
         go();
-        m.addEventListener("change", go);
+        m.addEventListener('change', go);
       })();
     </script>
   </head>
   <body>
     <nav class="topnav" aria-label="Contact">
-      <a href="assets/Michal-Szymczak-CV.pdf" target="_blank" rel="noopener noreferrer">CV<span class="sr-only"> (PDF, opens in a new tab)</span></a>
-      <a href="https://www.linkedin.com/in/micha%C5%82-szymczak-2070bb99/" target="_blank" rel="noopener noreferrer">Let's talk<span class="sr-only"> (LinkedIn, opens in a new tab)</span></a>
+      <a
+        href="assets/Michal-Szymczak-CV.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        >CV<span class="sr-only"> (PDF, opens in a new tab)</span></a
+      >
+      <a
+        href="https://www.linkedin.com/in/micha%C5%82-szymczak-2070bb99/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Let's talk<span class="sr-only">
+          (LinkedIn, opens in a new tab)</span
+        ></a
+      >
     </nav>
     <div class="dock" role="group" aria-label="Appearance">
       <div class="picker">
-        <button type="button" class="picker-toggle" aria-expanded="false" aria-controls="hue-popover" aria-haspopup="dialog" aria-label="Primary colour" title="Primary colour">
+        <button
+          type="button"
+          class="picker-toggle"
+          aria-expanded="false"
+          aria-controls="hue-popover"
+          aria-haspopup="dialog"
+          aria-label="Primary colour"
+          title="Primary colour"
+        >
           <span class="picker-dot" aria-hidden="true"></span>
         </button>
-        <div class="picker-pop" id="hue-popover" role="dialog" aria-label="Primary colour" hidden>
-          <div class="hue-wheel" role="slider" tabindex="0" aria-label="Hue" aria-valuemin="0" aria-valuemax="360" aria-valuenow="48">
-            <span class="hue-preview" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span>
+        <div
+          class="picker-pop"
+          id="hue-popover"
+          role="dialog"
+          aria-label="Primary colour"
+          hidden
+        >
+          <div
+            class="hue-wheel"
+            role="slider"
+            tabindex="0"
+            aria-label="Hue"
+            aria-valuemin="0"
+            aria-valuemax="360"
+            aria-valuenow="48"
+          >
+            <span class="hue-preview" aria-hidden="true"
+              ><i class="d1"></i><i class="d2"></i><i class="d3"></i
+            ></span>
             <span class="hue-thumb" aria-hidden="true"></span>
           </div>
           <label class="picker-row">
             <span>Saturation</span>
-            <input class="picker-range picker-range--s" type="range" min="0" max="100" step="1" value="80" data-prop="s" />
+            <input
+              class="picker-range picker-range--s"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="80"
+              data-prop="s"
+            />
           </label>
           <label class="picker-row">
             <span>Lightness</span>
-            <input class="picker-range picker-range--l" type="range" min="20" max="85" step="1" value="50" data-prop="l" />
+            <input
+              class="picker-range picker-range--l"
+              type="range"
+              min="20"
+              max="85"
+              step="1"
+              value="50"
+              data-prop="l"
+            />
           </label>
           <label class="picker-row">
             <span>Opacity</span>
-            <input class="picker-range picker-range--o" type="range" min="40" max="100" step="1" value="100" data-prop="o" />
+            <input
+              class="picker-range picker-range--o"
+              type="range"
+              min="40"
+              max="100"
+              step="1"
+              value="100"
+              data-prop="o"
+            />
           </label>
-          <div class="picker-triad" role="img" aria-label="Triad: primary 60 percent, secondary 30 percent, tertiary 10 percent">
-            <span class="t1" title="Primary 60%"></span><span class="t2" title="Secondary 30%"></span><span class="t3" title="Tertiary 10%"></span>
+          <div
+            class="picker-triad"
+            role="img"
+            aria-label="Triad: primary 60 percent, secondary 30 percent, tertiary 10 percent"
+          >
+            <span class="t1" title="Primary 60%"></span
+            ><span class="t2" title="Secondary 30%"></span
+            ><span class="t3" title="Tertiary 10%"></span>
           </div>
           <button type="button" class="picker-reset">Reset</button>
         </div>
       </div>
-      <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Switch to light mode" title="Dark / light mode">
-        <svg class="theme-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
-        <svg class="theme-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1"/></g></svg>
+      <button
+        type="button"
+        class="theme-toggle"
+        aria-pressed="false"
+        aria-label="Switch to light mode"
+        title="Dark / light mode"
+      >
+        <svg
+          class="theme-moon"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          aria-hidden="true"
+        >
+          <path
+            d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z"
+            fill="currentColor"
+          />
+        </svg>
+        <svg
+          class="theme-sun"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+          <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path
+              d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1"
+            />
+          </g>
+        </svg>
       </button>
     </div>
 
     <main>
       <section id="intro">
         <header>
-          <button type="button" class="avatar-btn" data-modal="about" aria-label="About me" title="About me">
-          <h1>Michal Szymczak</h1>
-          <p class="role">Design Engineer<span class="role-arrow" aria-hidden="true"></span></p>
+          <button
+            type="button"
+            class="avatar-btn"
+            data-modal="about"
+            aria-label="About me"
+            title="About me"
+          >
+            <h1>Michal Szymczak</h1>
+            <p class="role">
+              Design Engineer<span class="role-arrow" aria-hidden="true"></span>
+            </p>
           </button>
         </header>
         <p class="lead">
-          For over 25 years in IT, working at<br/>
+          For over 25 years in IT, working at<br />
           <span class="elements" id="elements"
             >the sweet spot between design and development</span
-          >.<br/> Currently focused on Design Systems + AI agents.
-          
+          >.<br />
+          Currently focused on Design Systems + AI agents.
         </p>
       </section>
       <h2>Experience</h2>
@@ -90,31 +199,54 @@
           <div class="roles-body" role="rowgroup">
             <div class="row" role="row">
               <div class="cell logo" role="cell">
-                <a href="http://accenture.com/" target="_blank" rel="noopener noreferrer" aria-label="Accenture (opens in a new tab)"><img
-                  src="assets/images/logo-accenture-light.svg"
-                  alt="Accenture"
-                  width="163"
-                  height="43"
+                <a
+                  href="http://accenture.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Accenture (opens in a new tab)"
+                  ><img
+                    src="assets/images/logo-accenture-light.svg"
+                    alt="Accenture"
+                    width="163"
+                    height="43"
                 /></a>
               </div>
               <div class="cell role-cell" role="rowheader">
                 <h3>Design Engineer</h3>
-                <p class="period">2024 - now</p>
+                <p class="period">2026 - now</p>
               </div>
-             <div class="cell desc" role="cell" data-label="Description">
-                <p class="client"><span class='text-selection'>Global Big Pharma company</span></p>
+              <div class="cell desc" role="cell" data-label="Description">
+                <p class="client">
+                  <span class="text-selection">Global Big Pharma company</span>
+                </p>
                 <p>
-                  Working on making the Design System readable for AI agents. Refactored the existing Design System (Figma, Mendix
-                  Low-Code library) and created a new taxonomy.
+                  The goal: a Design System that AI agents can read.
                 </p>
                 <ul class="points">
-                  <li>Design Tokens (Primitive / Semantic), Figma Variables</li>
-                  <li>Faster libraries, shared best practices</li>
-                  <li>Component testing with linters and automated checks</li>
-                  <li>New and refactored UI components</li>
-                  <li>Designs for modules, releases and internal comms</li>
-                  <li>WCAG accessibility testing with developers</li>
-                  <li>Workshops, articles and Synthesia AI videos</li>
+                  <li>MCP servers, Skills, DESIGN.md</li>                  
+                </ul>
+              </div>
+            </div>
+            <div class="row" role="row">
+              <div class="cell logo" role="cell"></div>
+              <div class="cell role-cell" role="rowheader">
+                <h3>Design System Consultant</h3>
+                <p class="period">2024 - 2026</p>
+              </div>
+              <div class="cell desc" role="cell" data-label="Description">
+                <p class="client">
+                  <span class="text-selection">Global Big Pharma company</span>
+                </p>
+                <p>
+                  Improved the structure of the Design System (Figma, Mendix).
+                </p>
+                <ul class="points">
+                  <li>A new taxonomy (names and structure)</li>
+                  <li>Primitive and Semantic Tokens, Figma Variables</li>
+                  <li>New UI components, refactoring existing ones</li>
+                  <li>Designs for modules, releases and internal messages</li>
+                  <li>WCAG accessibility tests</li>
+                  <li>Workshops, articles, documentation</li>
                 </ul>
               </div>
             </div>
@@ -127,11 +259,16 @@
           <div class="roles-body" role="rowgroup">
             <div class="row" role="row">
               <div class="cell logo" role="cell">
-                <a href="http://objectivity.co.uk/" target="_blank" rel="noopener noreferrer" aria-label="Objectivity (opens in a new tab)"><img
-                  src="assets/images/logo-objectivity-light.svg"
-                  alt="Objectivity"
-                  width="383"
-                  height="93"
+                <a
+                  href="http://objectivity.co.uk/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Objectivity (opens in a new tab)"
+                  ><img
+                    src="assets/images/logo-objectivity-light.svg"
+                    alt="Objectivity"
+                    width="383"
+                    height="93"
                 /></a>
               </div>
               <div class="cell role-cell" role="rowheader">
@@ -139,19 +276,45 @@
                 <p class="period">2022 - 2024</p>
               </div>
               <div class="cell desc" role="cell" data-label="Description">
-                <p class="client"><span class='text-selection'>Global automotive manufacturer</span></p>
-                <p>
-                  Worked in different stacks (Angular, React, Mendix).
+                <p class="client">
+                  <span class="text-selection"
+                    >Global automotive manufacturer</span
+                  >
                 </p>
+                <p>Admin panel for the vehicle control system.</p>
                 <ul class="points">
-                  <li>UI layer: CSS architecture, semantic HTML, responsive design</li>
-                  <li>Accessibility: audits, implementation, knowledge base</li>
-                  <li>Mentoring and developing team members</li>
-                  <li>Tracking tech changes, keeping the UI community up to date</li>
-                  <li>Presentations on UI best practices for developers, designers, PMs and BAs</li>
+                  <li>
+                    UI layer: CSS architecture, semantic HTML, responsive design
+                  </li>
+                  <li>Accessibility audits and implementation</li>
                 </ul>
               </div>
             </div>
+            <div class="row" role="row">
+              <div class="cell logo" role="cell"></div>
+              <div class="cell role-cell" role="rowheader">
+                <h3>Senior UI Developer</h3>
+                <p class="period">2021 - 2022</p>
+              </div>
+              <div class="cell desc" role="cell" data-label="Description">
+                <p class="client">
+                  <span class="text-selection"
+                    >Big Four consulting company</span
+                  >
+                </p>
+                <p>
+                  Legal contract checker. Law knowledge base.
+                </p>
+                <ul class="points">
+                  <li>
+                    UI layer: CSS architecture, semantic HTML, responsive design
+                  </li>
+                  <li>Supporting developers within the UI</li>
+                  <li>Mentoring and training team members</li>
+                </ul>
+              </div>
+            </div>
+
             <div class="row" role="row">
               <div class="cell logo" role="cell"></div>
               <div class="cell role-cell" role="rowheader">
@@ -159,11 +322,20 @@
                 <p class="period">2019 - 2022</p>
               </div>
               <div class="cell desc" role="cell" data-label="Description">
-                <p class="client"><span class='text-selection'>Big Four consulting</span></p>
-                <p>
-                  Many projects across different products, always within the UI
-                  layer. In between: upskilling and internal company projects.
+                <p class="client">
+                  <span class="text-selection">Various Clients</span>
                 </p>
+                <p>
+                  Many projects in different stacks (Angular, React, Mendix) - always the UI layer.
+                </p>
+                <ul class="points">
+                  <li>Internal projects (IDEAapp, booking system)</li>
+                  <li>Accessibility knowledge base</li>
+                  <li>
+                    Keeping the UI Community of Practice up to date with technology
+                  </li>
+                </ul>
+                
               </div>
             </div>
           </div>
@@ -175,11 +347,16 @@
           <div class="roles-body" role="rowgroup">
             <div class="row" role="row">
               <div class="cell logo" role="cell">
-                <a href="https://www.best.net.pl/" target="_blank" rel="noopener noreferrer" aria-label="bestnet.pl (opens in a new tab)"><img
-                  src="assets/images/logo-bestnet.svg"
-                  alt="bestnet.pl"
-                  width="580"
-                  height="135"
+                <a
+                  href="https://www.best.net.pl/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="bestnet.pl (opens in a new tab)"
+                  ><img
+                    src="assets/images/logo-bestnet.svg"
+                    alt="bestnet.pl"
+                    width="580"
+                    height="135"
                 /></a>
               </div>
               <div class="cell role-cell" role="rowheader">
@@ -187,25 +364,27 @@
                 <p class="period">2002 - 2019</p>
               </div>
               <div class="cell desc" role="cell" data-label="Description">
-                <p class="client"><span class='text-selection'>Over 600 projects for small, medium and large companies</span></p>
-                <p>
-                  The company where it all started. From design (branding, DTP, mostly web design) to preparing layouts (HTML / CSS / RWD).
+                <p class="client">
+                  <span class="text-selection"
+                    >More than 600 projects for small, medium and large companies</span
+                  >
                 </p>
                 <p>
-                  It started with simple templates for small local clients and a
-                  great many websites in Flash (Macromedia). In 2008 we focused on
-                  e-commerce, working for big brands such as Lisner, Raben,
-                  Chocolissimo, Giacomo Conti and Mount Blanc. 
+                  The company where my career started. I did design (branding, DTP, mostly web design) and layouts (HTML / CSS / RWD).
                 </p>
-                <p>A big piece of my
-                  heart stays there, with friends and plenty of memories.</p>
+                <p>
+                  We started with simple templates for small local clients,  I made many websites with Flash Intro (those were the times :)). In 2008 we moved to e-commerce - to finally worked for big brands e.g.: Lisner, Raben, Chocolissimo, Giacomo Conti and Mount Blanc.
+                </p>
+                <p>
+                  A big part of my heart stays there: friends and many memories.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-       <section class="job employer" id="freelance">
+      <section class="job employer" id="freelance">
         <div class="roles" role="table">
           <div class="roles-body" role="rowgroup">
             <div class="row" role="row">
@@ -217,11 +396,13 @@
                 <p class="period">2001 - now</p>
               </div>
               <div class="cell desc" role="cell" data-label="Description">
-                <p class="client"><span class='text-selection'>100+ clients, from small businesses to large organizations</span></p>
+                <p class="client">
+                  <span class="text-selection"
+                    >More than 100 clients, small and large</span
+                  >
+                </p>
                 <p>
-                  Implemented websites primarily based on WordPress. Notable
-                  projects include: Uniwersytet Przyrodniczy we Wroc&#322;awiu,
-                  Zaquad.com, 3xa.pl and many more.
+                  Built websites, mostly with WordPress. Projects: Uniwersytet Przyrodniczy we Wroc&#322;awiu, Zaquad.com, 3xa.pl and many more.
                 </p>
               </div>
             </div>
@@ -229,10 +410,9 @@
         </div>
       </section>
 
-      <h2>Personal Projects</h2>
+      <h2>Projects, Articles &amp; Workshops</h2>
 
       <section class="job projects" id="personal">
-
         <article class="card">
           <div class="card-media">
             <img
@@ -244,24 +424,33 @@
             />
           </div>
           <div class="card-body">
-            <h3><a href="https://fluid-ui.michalszymczak.com/" target="_blank" rel="noopener noreferrer">Fluid.UI<span class="sr-only"> (opens in a new tab)</span></a></h3>
-            <p>Built a modern CSS starter and library. 100% my work: solution, design and documentation.</p>
+            <h3>
+              <a
+                href="https://fluid-ui.michalszymczak.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Fluid.UI<span class="sr-only"> (opens in a new tab)</span></a
+              >
+            </h3>
+            <p>
+              Built a modern CSS starter and library. All of it is my work: solution, design and documentation.
+            </p>
           </div>
         </article>
 
         <article class="card">
-           <div class="card-media">
-             <img
+          <div class="card-media">
+            <img
               class="card-img"
               src="assets/images/styling-in-react.png"
-              alt="Styling in react"
+              alt="Styling in React"
               width="600"
               height="240"
             />
-           </div>
+          </div>
           <div class="card-body">
             <h3><a href="/articles/styling-in-react/">Styling in React</a></h3>
-            <p>Wrote an article on styling approaches in React. Summary TODO</p>
+            <p>Wrote an article about styling in React. Summary TODO</p>
           </div>
         </article>
 
@@ -276,8 +465,14 @@
             />
           </div>
           <div class="card-body">
-            <h3><a href="/articles/the-devils-in-the-details/">The devil&rsquo;s in the details</a></h3>
-            <p>Wrote an article on the benefits of having UI developers in your projects.</p>
+            <h3>
+              <a href="/articles/the-devils-in-the-details/"
+                >The devil&rsquo;s in the details</a
+              >
+            </h3>
+            <p>
+              Wrote an article about why UI developers help your project.
+            </p>
           </div>
         </article>
 
@@ -293,8 +488,18 @@
             />
           </div>
           <div class="card-body">
-            <h3><button type="button" class="card-open" data-modal="workshop-a11y">Accessibility workshops</button></h3>
-            <p>Conducted a full-day workshop on accessibility, theory and practice in a nutshell.</p>
+            <h3>
+              <button
+                type="button"
+                class="card-open"
+                data-modal="workshop-a11y"
+              >
+                Accessibility workshops
+              </button>
+            </h3>
+            <p>
+              Led a one-day workshop on accessibility. It had theory and practice.
+            </p>
           </div>
         </article>
 
@@ -309,8 +514,19 @@
             />
           </div>
           <div class="card-body">
-            <h3><a href="https://nobestseller.com/" target="_blank" rel="noopener noreferrer">NoBestseller<span class="sr-only"> (opens in a new tab)</span></a></h3>
-            <p>Created a list of recommended books and films for my own needs. The result of a few hours of AI vibe coding.</p>
+            <h3>
+              <a
+                href="https://nobestseller.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >NoBestseller<span class="sr-only">
+                  (opens in a new tab)</span
+                ></a
+              >
+            </h3>
+            <p>
+              Made a list of books and films that I recommend, for my own use. Built in a few hours with AI (vibe coding).
+            </p>
           </div>
         </article>
       </section>
@@ -318,71 +534,216 @@
       <h2>Freelance testimonials</h2>
 
       <section class="job testimonials" id="testimonials">
-        <div class="slider" data-slider role="region" aria-roledescription="carousel" aria-label="Testimonials from freelance clients">
-          <div class="slider-track" tabindex="0" aria-label="Testimonials, scroll horizontally">
+        <div
+          class="slider"
+          data-slider
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Testimonials from freelance clients"
+        >
+          <div
+            class="slider-track"
+            tabindex="0"
+            aria-label="Testimonials, scroll horizontally"
+          >
             <figure class="quote">
-              <blockquote><p>He showed outstanding skills in translating the design ideas into my website.</p></blockquote>
-              <figcaption><span class="quote-author">Stephen Nicholas</span><span class="quote-company">John Moores prize winning painter</span></figcaption>
+              <blockquote>
+                <p>
+                  He showed outstanding skills in translating the design ideas
+                  into my website.
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Stephen Nicholas</span
+                ><span class="quote-company"
+                  >John Moores prize winning painter</span
+                >
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>Our site was created quickly, thanks to knowledge all our problems were resolved after notification.</p></blockquote>
-              <figcaption><span class="quote-author">Ewa Czerny</span><span class="quote-company">Architect</span></figcaption>
+              <blockquote>
+                <p>
+                  Our site was created quickly, thanks to knowledge all our
+                  problems were resolved after notification.
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Ewa Czerny</span
+                ><span class="quote-company">Architect</span>
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>High executive competence, supported by the ability of accurate analysis.</p></blockquote>
-              <figcaption><span class="quote-author">dr inż. Anna Ogły</span><span class="quote-company">Director at CKO, University of Environmental and Life Sciences</span></figcaption>
+              <blockquote>
+                <p>
+                  High executive competence, supported by the ability of
+                  accurate analysis.
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">dr inż. Anna Ogły</span
+                ><span class="quote-company"
+                  >Director at CKO, University of Environmental and Life
+                  Sciences</span
+                >
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>At each and every step of this project he demonstrated the highest level of professionalism.</p></blockquote>
-              <figcaption><span class="quote-author">Jerzy Jóźwiak</span><span class="quote-company">President of the Management Board of Ownpower Polska S.A.</span></figcaption>
+              <blockquote>
+                <p>
+                  At each and every step of this project he demonstrated the
+                  highest level of professionalism.
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Jerzy Jóźwiak</span
+                ><span class="quote-company"
+                  >President of the Management Board of Ownpower Polska
+                  S.A.</span
+                >
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>We appreciate human language in communication, devoid of programming jargon.</p></blockquote>
-              <figcaption><span class="quote-author">Małgorzata Jakubowska</span><span class="quote-company">CEO, ladnebebe.pl</span></figcaption>
+              <blockquote>
+                <p>
+                  We appreciate human language in communication, devoid of
+                  programming jargon.
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Małgorzata Jakubowska</span
+                ><span class="quote-company">CEO, ladnebebe.pl</span>
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>Hiring his company for creating our web site was the best possible choice.</p></blockquote>
-              <figcaption><span class="quote-author">Małgorzata Pietrawska</span><span class="quote-company">Entero, Design Studio</span></figcaption>
+              <blockquote>
+                <p>
+                  Hiring his company for creating our web site was the best
+                  possible choice.
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Małgorzata Pietrawska</span
+                ><span class="quote-company">Entero, Design Studio</span>
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>Always on time, with attention to detail.</p></blockquote>
-              <figcaption><span class="quote-author">Urszula Siembieda</span><span class="quote-company">project manager, University of Environmental and Life Sciences</span></figcaption>
+              <blockquote>
+                <p>Always on time, with attention to detail.</p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Urszula Siembieda</span
+                ><span class="quote-company"
+                  >project manager, University of Environmental and Life
+                  Sciences</span
+                >
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>His promptness and solidity are the two things especially worth mentioning.</p></blockquote>
-              <figcaption><span class="quote-author">Michał Bąk</span><span class="quote-company">The Editor-in-chief of 4Trucks</span></figcaption>
+              <blockquote>
+                <p>
+                  His promptness and solidity are the two things especially
+                  worth mentioning.
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Michał Bąk</span
+                ><span class="quote-company"
+                  >The Editor-in-chief of 4Trucks</span
+                >
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>Cooperation with him was very professional.</p></blockquote>
-              <figcaption><span class="quote-author">Izabela Kaczmarek-Szurek</span><span class="quote-company">Interior Designer, Warsztat Projektowy</span></figcaption>
+              <blockquote>
+                <p>Cooperation with him was very professional.</p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Izabela Kaczmarek-Szurek</span
+                ><span class="quote-company"
+                  >Interior Designer, Warsztat Projektowy</span
+                >
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>His involvement resulted in a great project, fully corresponding to our conception, both aesthetic and functional.</p></blockquote>
-              <figcaption><span class="quote-author">Agnieszka Brodala</span><span class="quote-company">The Management Board of Familandia Foundation</span></figcaption>
+              <blockquote>
+                <p>
+                  His involvement resulted in a great project, fully
+                  corresponding to our conception, both aesthetic and
+                  functional.
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Agnieszka Brodala</span
+                ><span class="quote-company"
+                  >The Management Board of Familandia Foundation</span
+                >
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>He was able to create a beautiful website that gains attention providing all necessary information.</p></blockquote>
-              <figcaption><span class="quote-author">Dominik Tomczak</span><span class="quote-company">Cubesoft Owner</span></figcaption>
+              <blockquote>
+                <p>
+                  He was able to create a beautiful website that gains attention
+                  providing all necessary information.
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Dominik Tomczak</span
+                ><span class="quote-company">Cubesoft Owner</span>
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>In our cooperation, we valued his expertise and fast completion of work. We have no doubts we will contract him in the future.</p></blockquote>
-              <figcaption><span class="quote-author">Bartłomiej Helwing</span><span class="quote-company">Duoimpresja, a musical duet</span></figcaption>
+              <blockquote>
+                <p>
+                  In our cooperation, we valued his expertise and fast
+                  completion of work. We have no doubts we will contract him in
+                  the future.
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Bartłomiej Helwing</span
+                ><span class="quote-company">Duoimpresja, a musical duet</span>
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>He is very knowledgeable about the latest trends in web designing and the Internet use behavior psychology.</p></blockquote>
-              <figcaption><span class="quote-author">Przemysław Pietrawski</span><span class="quote-company">a physiotherapist</span></figcaption>
+              <blockquote>
+                <p>
+                  He is very knowledgeable about the latest trends in web
+                  designing and the Internet use behavior psychology.
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Przemysław Pietrawski</span
+                ><span class="quote-company">a physiotherapist</span>
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>Reliable work and extensive experience.</p></blockquote>
-              <figcaption><span class="quote-author">Radek Winkler</span><span class="quote-company">Faceswitch App Owner</span></figcaption>
+              <blockquote>
+                <p>Reliable work and extensive experience.</p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Radek Winkler</span
+                ><span class="quote-company">Faceswitch App Owner</span>
+              </figcaption>
             </figure>
             <figure class="quote">
-              <blockquote><p>If necessary, he offers a nice and prompt technical service.</p></blockquote>
-              <figcaption><span class="quote-author">Jan Siembieda</span><span class="quote-company">a vet</span></figcaption>
+              <blockquote>
+                <p>
+                  If necessary, he offers a nice and prompt technical service.
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="quote-author">Jan Siembieda</span
+                ><span class="quote-company">a vet</span>
+              </figcaption>
             </figure>
           </div>
           <div class="slider-nav">
-            <svg class="slider-progress" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <svg
+              class="slider-progress"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              aria-hidden="true"
+            >
               <circle class="ring-track" cx="12" cy="12" r="10"></circle>
               <circle class="ring-value" cx="12" cy="12" r="10"></circle>
             </svg>
@@ -395,25 +756,41 @@
 
     <dialog class="modal modal--small" id="about" aria-labelledby="about-title">
       <div class="modal-panel">
-        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+        <button type="button" class="modal-close" aria-label="Close">
+          &times;
+        </button>
         <div class="modal-content" data-lenis-prevent>
-          <span class="about-photo-wrap"><img class="about-photo" src="assets/images/Michal.Szymczak.jpg" alt="Michal Szymczak" width="160" height="160" loading="lazy" /></span>
+          <span class="about-photo-wrap"
+            ><img
+              class="about-photo"
+              src="assets/images/Michal.Szymczak.jpg"
+              alt="Michal Szymczak"
+              width="160"
+              height="160"
+              loading="lazy"
+          /></span>
           <h2 id="about-title">About me</h2>
           <p>
             Passionate about exploring the intersection between design and
             development.
           </p>
           <p>
-            Outside of work, I&rsquo;m a happily married father of three children,
-            music lover, badminton player and a gardener.
+            Outside of work, I&rsquo;m a happily married father of three
+            children, music lover, badminton player and a gardener.
           </p>
         </div>
       </div>
     </dialog>
 
-    <dialog class="modal modal--image" id="workshop-a11y" aria-label="Accessibility workshops, poster">
+    <dialog
+      class="modal modal--image"
+      id="workshop-a11y"
+      aria-label="Accessibility workshops, poster"
+    >
       <div class="modal-panel">
-        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+        <button type="button" class="modal-close" aria-label="Close">
+          &times;
+        </button>
         <img
           class="modal-img"
           src="assets/images/a11y-workshops.jpg"
@@ -424,8 +801,6 @@
         />
       </div>
     </dialog>
-
-
 
     <script src="vendor/lenis/lenis.min.js"></script>
     <script src="smooth-scroll.js"></script>
