@@ -821,7 +821,7 @@ void main() { gl_FragColor = vOut; }`;
 
     _nodeColor(node) {
       if (node.type === 'core') return mix3(this.primary, [1, 1, 1], 0.45);
-      if (node.type === 'cluster') return mix3(this.primary, [1, 1, 1], 0.3);
+      if (node.type === 'cluster') return mix3(this.secondary, [1, 1, 1], 0.3);   // the cluster is in the Secondary colour
       if (node.colored) return this._triad(node.pick);
       return this._greyOf(node);
     }
@@ -1645,8 +1645,8 @@ void main() { gl_FragColor = vOut; }`;
       this._lm.setFromMatrix4(this.camera.matrixWorldInverse.clone().multiply(this.group.matrixWorld)).transpose();
       this._ld.set(-0.55, 0.65, 0.52).applyMatrix3(this._lm).normalize();
       const L = this._ld;
-      // the shell is in the Primary colour: shadowed faces deep and saturated, lit ones lighter
-      const pr = this.primary;
+      // the shell is in the Secondary colour: shadowed faces deep and saturated, lit ones lighter
+      const pr = this.secondary;
       const dark = [pr[0] * 0.5, pr[1] * 0.5, pr[2] * 0.5];
       const bright = mix3(pr, [1, 1, 1], 0.3);
       for (let f = 0; f < faces.length; f++) {
