@@ -120,7 +120,7 @@
   const SCROLL_PITCH = 0.28;        // amplitude of the tilt forwards and back while scrolling (x)
   const SCROLL_ROLL = 0.14;         // amplitude of the roll while scrolling (z)
   const ORBIT_ANGLE = 0.12;         // radians, amplitude of the sway
-  const ZOOM_START = 1.8;           // on arrival the view is zoomed in this much, with the whole cluster in the upper right
+  const ZOOM_START = 1.4;           // on arrival the view is zoomed in this much, with the whole cluster in the upper right
   const SIDE_X = 1.0;               // where the cluster ends up while scrolling: screen x (-1..1); 1 = on the right edge, so only part of it shows
   const SIDE_Y = 0.12;              // ...and its screen y
   const SIDE_ZOOM = 2.3;            // extra zoom on the cluster once it sits at the side
