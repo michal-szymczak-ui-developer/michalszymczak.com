@@ -252,10 +252,6 @@ li { margin-bottom: 0.25rem; }
   .roles .row { grid-template-columns: minmax(0, 1fr); row-gap: 0.75rem; }
   .roles .logo { padding-bottom: 0.25rem; }
   .roles .logo:empty { display: none; }
-  .roles .cell[data-label]::before {
-    content: attr(data-label); display: block;
-    font-size: var(--fs-label); line-height: var(--lh-label); color: var(--a-label);
-  }
 }
 
 @media (max-width: 700px) {
@@ -619,53 +615,33 @@ html.dsn-dragging, html.dsn-dragging * { cursor: grabbing !important; user-selec
 /* Page background: a soft gradient of the triad hues and fine grain, under the animation (its canvas is transparent) */
 :root {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 -.09'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --bg-glow-1: 0.13;
-  --bg-glow-2: 0.11;
+  --bg-glow-1: 0.15;
+  --bg-glow-2: 0.2;
 }
 html[data-theme="light"] {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .32 -.09'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --bg-glow-1: 0.22;
-  --bg-glow-2: 0.18;
+  --bg-glow-1: 0.25;
+  --bg-glow-2: 0.25;
 }
-/* the glows drift slowly and breathe: registered properties, so the browser can animate the gradient positions and strength */
-@property --bg-x1 { syntax: "<percentage>"; inherits: false; initial-value: 12%; }
-@property --bg-y1 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
-@property --bg-k1 { syntax: "<number>"; inherits: false; initial-value: 1; }
-@property --bg-x2 { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
-@property --bg-y2 { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
-@property --bg-k2 { syntax: "<number>"; inherits: false; initial-value: 1; }
-@keyframes bg-drift-1 {
-  0%   { --bg-x1: 6%;  --bg-y1: -6%; --bg-k1: 0.75; }
-  50%  { --bg-x1: 30%; --bg-y1: 14%; --bg-k1: 1.35; }
-  100% { --bg-x1: 16%; --bg-y1: 28%; --bg-k1: 0.9; }
+/* Page background: two soft glows (Primary upper left, Tertiary lower right), still, and a grain over them */
+html::before, body::before { content: ""; position: fixed; z-index: -2; pointer-events: none; }
+body::before {   /* glow 1: Primary; a box of 98vw x 84vh with its centre at (6vw, -6vh) */
+  left: -43vw; top: -48vh; width: 98vw; height: 84vh;
+  background: radial-gradient(ellipse closest-side, hsl(var(--g-color-primary-h) 70% 55% / var(--bg-glow-1)), transparent);
 }
-@keyframes bg-drift-2 {
-  0%   { --bg-x2: 104%; --bg-y2: 106%; --bg-k2: 1.25; }
-  50%  { --bg-x2: 76%;  --bg-y2: 84%;  --bg-k2: 0.7; }
-  100% { --bg-x2: 92%;  --bg-y2: 64%;  --bg-k2: 1.15; }
+html::before {   /* glow 2: Tertiary; a box of 84vw x 77vh with its centre at (104vw, 106vh) */
+  left: 62vw; top: 67.5vh; width: 84vw; height: 77vh;
+  background: radial-gradient(ellipse closest-side, hsl(var(--g-color-tertiary-h) 70% 55% / var(--bg-glow-2)), transparent);
 }
-body::before {   /* the gradient */
+body::after {   /* the grain (it stays still) over a faint darkening towards the bottom */
   content: "";
   position: fixed; inset: 0; z-index: -2; pointer-events: none;
-  background:
-    radial-gradient(ellipse 70% 60% at var(--bg-x1) var(--bg-y1), hsl(var(--g-color-primary-h) 70% 55% / calc(var(--bg-glow-1) * var(--bg-k1))), transparent 70%),
-    radial-gradient(ellipse 60% 55% at var(--bg-x2) var(--bg-y2), hsl(var(--g-color-tertiary-h) 70% 55% / calc(var(--bg-glow-2) * var(--bg-k2))), transparent 70%),
-    linear-gradient(180deg, transparent 0%, hsl(var(--g-gray-h) var(--g-gray-s) 4% / 0.18) 100%);
-  animation: bg-drift-1 41s ease-in-out infinite alternate, bg-drift-2 57s ease-in-out infinite alternate;
+  background: var(--grain) 0 0 / 240px 240px, linear-gradient(180deg, transparent 0%, hsl(var(--g-gray-h) var(--g-gray-s) 4% / 0.18) 100%);
 }
-body::after {   /* the grain: it stays still */
-  content: "";
-  position: fixed; inset: 0; z-index: -2; pointer-events: none;
-  background: var(--grain) 0 0 / 240px 240px;
-}
-html[data-theme="light"] body::before {
-  background:
-    radial-gradient(ellipse 70% 60% at var(--bg-x1) var(--bg-y1), hsl(var(--g-color-primary-h) 80% 60% / calc(var(--bg-glow-1) * var(--bg-k1))), transparent 70%),
-    radial-gradient(ellipse 60% 55% at var(--bg-x2) var(--bg-y2), hsl(var(--g-color-tertiary-h) 80% 60% / calc(var(--bg-glow-2) * var(--bg-k2))), transparent 70%),
-    linear-gradient(180deg, transparent 0%, hsl(var(--g-gray-h) var(--g-gray-s) 80% / 0.25) 100%);
-}
-html[data-theme="light"] body::before, html[data-theme="light"] body::after { z-index: 0; }   /* the light canvas is opaque (it is inverted), so its gradient and grain lie over it, under the content */
-@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+html[data-theme="light"] body::before { background: radial-gradient(ellipse closest-side, hsl(var(--g-color-primary-h) 80% 60% / var(--bg-glow-1)), transparent); }
+html[data-theme="light"]::before { background: radial-gradient(ellipse closest-side, hsl(var(--g-color-tertiary-h) 80% 60% / var(--bg-glow-2)), transparent); }
+html[data-theme="light"] body::after { background: var(--grain) 0 0 / 240px 240px, linear-gradient(180deg, transparent 0%, hsl(var(--g-gray-h) var(--g-gray-s) 80% / 0.25) 100%); }
+html[data-theme="light"]::before, html[data-theme="light"] body::before, html[data-theme="light"] body::after { z-index: 0; }   /* the light canvas is opaque (it is inverted), so its gradient and grain lie over it, under the content */
 
 /* Bottom-right dock: two round buttons, the primary colour and the dark / light mode. They look 28px, the area that reacts is 44px */
 .dock { position: fixed; right: calc(1.25rem - 8px); bottom: calc(1.25rem - 8px); z-index: 3; display: flex; align-items: center; gap: 0.25rem; }
@@ -721,7 +697,6 @@ html[data-theme="light"] .client-logos li:hover img { filter: none; opacity: 1; 
    so nothing jumps while the images load lazily. */
 .ow-page { margin: 0; padding-left: 2rem; padding-right: 2rem; }
 .ow-grid { list-style: none; margin: 2rem 0 0; padding: 0; column-width: 630px; column-gap: 1rem; }   /* the side gaps are the 2rem padding of the page (the same as the title); the columns are the fallback without JavaScript */
-body:has(.ow-page)::before { animation: none; }   /* the page behind 90+ images does not need the moving gradient */
 .ow-item { position: relative; break-inside: avoid; margin: 0 0 1rem; }   /* 1rem between the images */
 .ow-item img { display: block; width: 100%; height: auto; }
 /* with JavaScript (old-work/gallery.js) the images are placed row by row: the next one goes to the shortest column */

@@ -66,6 +66,8 @@
   const PH_REPEL = 80;              // soft repulsion between points that get too close
   const BREAK_STRAIN = 1.65;        // a bond snaps when stretched beyond this many times its rest length
   const FORM_DIST = 0.8;            // two unconnected points closer than this (times the usual bond length) may bond
+  const IDLE_AFTER = 20;            // seconds without input (mouse, scroll, keys, touch) after which the scene drops to IDLE_FPS
+  const IDLE_FPS = 30;              // a page left open does not need 60 fps: this halves the work of the GPU and the CPU
   const KICK_EVERY = [2.2, 4.6];    // seconds between disturbances that tear the cluster a little
   const KICK_IMPULSE = [1.5, 2.8];  // how hard they push
   const MAX_DEGREE = 6, MIN_DEGREE = 3;   // bonds per point
@@ -292,7 +294,7 @@ void main() { gl_FragColor = vOut; }`;
       this.parent = options.parent || document.body;
       this.mobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
       this.maxFps = options.maxFps || (this.mobile ? 30 : 60);
-      this.maxDpr = Math.min(window.devicePixelRatio || 1, this.mobile ? 1.5 : 2);
+      this.maxDpr = Math.min(window.devicePixelRatio || 1, 1.5);   // the scene is soft glow and thin lines: 1.5x is enough, 2x draws 78% more pixels for no visible gain
       this.quality = 1;
       this.t = 0;
       this.raf = 0;
@@ -315,6 +317,8 @@ void main() { gl_FragColor = vOut; }`;
       this._onResize = this._onResize.bind(this);
       this._onVisibility = this._onVisibility.bind(this);
       this._onMotion = this._onMotion.bind(this);
+      this.lastInput = performance.now();
+      this._onWake = () => { this.lastInput = performance.now(); };
       this._onMove = this._onMove.bind(this);
       this._onLeave = this._onLeave.bind(this);
       this._onDown = this._onDown.bind(this);
@@ -338,6 +342,7 @@ void main() { gl_FragColor = vOut; }`;
       window.addEventListener('resize', this._onResize);
       document.addEventListener('visibilitychange', this._onVisibility);
       this.mqMotion.addEventListener('change', this._onMotion);
+      ['scroll', 'wheel', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, this._onWake, { passive: true }));
       window.addEventListener('pointermove', this._onMove, { passive: true });
       window.addEventListener('pointerdown', this._onDown, { passive: true });
       window.addEventListener('pointerup', this._onUp, { passive: true });
@@ -1349,6 +1354,7 @@ void main() { gl_FragColor = vOut; }`;
     }
 
     _onMove(e) {
+      this.lastInput = performance.now();
       if (e.pointerType === 'touch') return;
       if (this.drag) {
         const d = this.drag, now = performance.now();
@@ -1385,6 +1391,7 @@ void main() { gl_FragColor = vOut; }`;
     }
 
     _onDown(e) {
+      this.lastInput = performance.now();
       this.pointer.x = e.clientX; this.pointer.y = e.clientY; this.pointer.active = true;
       this.pointer.onBackground = this._isBackground(e.target);
       if (!this.pointer.onBackground) return;
@@ -1421,13 +1428,14 @@ void main() { gl_FragColor = vOut; }`;
     _frame(now) {
       if (!this.running) return;
       this.raf = requestAnimationFrame(this._frame);
-      const minDt = 1000 / this.maxFps - 1;
+      const fps = now - this.lastInput > IDLE_AFTER * 1000 ? Math.min(IDLE_FPS, this.maxFps) : this.maxFps;   // idle: fewer frames
+      const minDt = 1000 / fps - 1;
       if (this.lastDraw && now - this.lastDraw < minDt) return;
       const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0;
       this.dt = dt;
       // adaptive resolution: if frames keep arriving late, draw fewer pixels
       if (this.lastDraw) {
-        const late = now - this.lastDraw > 1000 / this.maxFps * 1.6;
+        const late = now - this.lastDraw > 1000 / fps * 1.6;
         this.slow = late ? this.slow + 1 : Math.max(0, this.slow - 1);
         if (this.slow > 25 && this.quality > 0.55) { this.quality = Math.max(0.55, this.quality * 0.85); this.slow = 0; this._resize(); }
       }
@@ -1584,7 +1592,9 @@ void main() { gl_FragColor = vOut; }`;
             const reach = (a.bdeg < MIN_DEGREE || b.bdeg < MIN_DEGREE ? 1.5 : FORM_DIST) * this.bondL;
             if (a.q.distanceTo(b.q) > reach) continue;
             const key = this._bk(a.id, b.id);
-            if (this.bonds.has(key) || (this.cooldown.get(key) || 0) > this.t) continue;
+            const cd = this.cooldown.get(key);
+            if (cd !== undefined && cd <= this.t) this.cooldown.delete(key);   // an expired entry is removed, so the map does not grow
+            if (this.bonds.has(key) || (cd || 0) > this.t) continue;
             if (this._formBond(a, b)) { forms++; changed = true; }
           }
         }
@@ -1786,6 +1796,7 @@ void main() { gl_FragColor = vOut; }`;
       window.removeEventListener('resize', this._onResize);
       document.removeEventListener('visibilitychange', this._onVisibility);
       if (this.mqMotion) this.mqMotion.removeEventListener('change', this._onMotion);
+      ['scroll', 'wheel', 'keydown', 'touchstart'].forEach((ev) => window.removeEventListener(ev, this._onWake));
       window.removeEventListener('pointermove', this._onMove);
       window.removeEventListener('pointerdown', this._onDown);
       window.removeEventListener('pointerup', this._onUp);
