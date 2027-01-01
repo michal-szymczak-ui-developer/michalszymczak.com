@@ -709,12 +709,11 @@ html[data-theme="light"] .client-logos img { filter: grayscale(1) brightness(0.6
 html[data-theme="light"] .client-logos li:hover img { filter: none; opacity: 1; }
 @media (hover: none) { .client-logos img { opacity: 0.6; } }
 
-/* Old work: the link next to the Experience heading, and the Masonry gallery page */
-.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 1.5rem; margin: 0 0 1.5rem; }
-.section-head h2 { margin: 0; }
-.section-link { padding: 0.35rem 0.9rem; border: 1px solid var(--gray-800); border-radius: 999px; background: color-mix(in srgb, var(--surface) 55%, transparent); color: var(--secondary); font-size: var(--fs-label); line-height: var(--lh-label); text-decoration: none; white-space: nowrap; transition: border-color 0.2s, color 0.2s; }
-.section-link:hover { border-color: var(--secondary); color: var(--secondary-light); }
-.section-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Old work: the text link in the bestnet.pl entry, and the Masonry gallery page */
+.text-link { color: var(--secondary); text-decoration: none; }
+.text-link:hover { color: var(--secondary-light); text-decoration: underline; text-underline-offset: 0.25em; }
+.text-link:hover .role-arrow, .text-link:focus-visible .role-arrow { transform: translateX(3px); }
+.text-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
 .ow-lead { max-width: 40rem; margin: 0; color: var(--gray-400); }
 

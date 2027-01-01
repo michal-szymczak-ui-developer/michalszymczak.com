@@ -26,9 +26,9 @@
 
   // ---- config ----------------------------------------------------------------------------------------------
   const NODE_SPREAD = 1.5;          // the points of the web sit this many times further from the cluster
-  const Z_SPREAD = 1.3;             // the web is stretched along the Z axis (depth) by this factor
-  const WEB_RADIUS = 11;            // radius of the sheet of nodes (world units)
-  const WEB_NODES = 50;            // scattered nodes around the cluster
+  const Z_SPREAD = 0.3;             // the web is stretched along the Z axis (depth) by this factor
+  const WEB_RADIUS = 12;            // radius of the sheet of nodes (world units)
+  const WEB_NODES = 2;            // scattered nodes around the cluster
   const WEB_MIN_DIST = 0.35;        // minimum distance between scattered nodes
   const GLASS_SPHERES = 30;         // of the scattered nodes: glass spheres (the rest are small bright dots)
   const BOKEH_ORBS = 6;             // big soft out-of-focus orbs near the edges
