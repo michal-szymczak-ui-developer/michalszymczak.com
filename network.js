@@ -127,7 +127,9 @@
   const SIDE_Y = 0.12;              // ...and its screen y
   const SIDE_ZOOM = 2.3;            // extra zoom on the cluster once it sits at the side
   const SIDE_DONE = 0.35;           // page progress (0 top .. 1 bottom) by which the cluster has settled at the side
-  const DIM_MAX = 0.6;              // darkest the animation gets towards the bottom of the page (opacity of the veil)
+  const DIM_MAX = 0.78;             // how dark the animation gets once the first screen is left (opacity of the veil), so the text on top is easy to read
+  const DIM_FROM = 0.5, DIM_TO = 1.1;   // the dimming runs between these scroll positions, in screen heights (0.5 = half a screen down)
+  const LABEL_DIM = 0.65;           // the texts of the animation fade by this much at the same time
   const START_X = 0.4;              // where the cluster sits on arrival (-1..1 across the screen, 1 = right edge)
   const START_Y = 0.3;              // ...(1 = top edge)
   const SCROLL_RANGE = 1.1;         // ...and it opens up to the whole web over this many screen heights of scrolling
@@ -1723,7 +1725,12 @@ void main() { gl_FragColor = vOut; }`;
       const sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
       const side = sm(0.02, SIDE_DONE, p);                                                   // 0 at the top -> 1 once the cluster sits at the side
       const zoom = (ZOOM_START + (1 - ZOOM_START) * e) * (1 + (SIDE_ZOOM - 1) * side);
-      if (this.veil) this.veil.style.opacity = (DIM_MAX * sm(0.02, 0.7, p)).toFixed(3);       // everything darkens as the page scrolls
+      // the whole animation (the scene and its texts) dims once the first screen is left, and stays dim
+      const dimTarget = reading ? 0 : sm(DIM_FROM, DIM_TO, (window.scrollY || 0) / Math.max(1, window.innerHeight));
+      if (this.dimK === undefined || dt === 0) this.dimK = dimTarget;
+      else this.dimK += (dimTarget - this.dimK) * (1 - Math.exp(-dt * 6));
+      if (this.veil) this.veil.style.opacity = (DIM_MAX * this.dimK).toFixed(3);
+      if (this.labelBox) { const lo = (1 - LABEL_DIM * this.dimK).toFixed(3); if (lo !== this._lo) { this.labelBox.style.opacity = lo; this._lo = lo; } }
       const hw = base.halfW / zoom, hh = base.halfH / zoom;
       let cx = -base.shift, cy = 0;
       if (cv) {
